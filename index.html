@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="9 Website Aesthetics">
+<meta property="og:description" content="Nine detailed prompts for a homepage that doesn't look AI-made.">
+<meta property="og:image" content="img/01-liquid-glass.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23D8301B'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='800' font-size='20' text-anchor='middle' fill='white'%3E9%3C/text%3E%3C/svg%3E">
+<title>9 Website Aesthetics</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Nine detailed prompts for a homepage that doesn't look AI-made. Copy one, fill in the brackets, paste it into Claude.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column of numbered prompts, each a picture-and-button rail beside the prompt text. */
+:root {
+  --bg: #EEECE8; --surface: #F8F7F4; --ink: #141312; --muted: #66625C; --line: #D8D4CD;
+  --accent: #D8301B; --on-accent: #FFFFFF;
+  --display: "TikTok Sans", "Helvetica Neue", Arial, sans-serif;
+  --body: "TikTok Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --r: 12px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121110; --surface: #1A1917; --ink: #F1EFEB; --muted: #A39F98; --line: #2E2C29;
+  --accent: #FF5238; --on-accent: #140B09; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121110; --surface: #1A1917; --ink: #F1EFEB; --muted: #A39F98; --line: #2E2C29;
+  --accent: #FF5238; --on-accent: #140B09; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; -webkit-font-smoothing: antialiased; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 56px 72px; }
+
+header { display: grid; gap: 14px; max-width: 760px; }
+.eyebrow { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(44px, 8vw, 92px); line-height: .95; letter-spacing: -.045em; text-wrap: balance; }
+.lede { margin: 6px 0 0; font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 60ch; text-wrap: pretty; }
+.lede b { color: var(--ink); font-weight: 700; }
+
+.steps { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; }
+.steps li { display: flex; gap: 10px; align-items: baseline; }
+.steps b { font-variant-numeric: tabular-nums; color: var(--accent); }
+
+nav.index { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0 24px; border-top: 1px solid var(--line); }
+nav.index a { display: flex; gap: 12px; align-items: baseline; padding: 12px 2px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 500; }
+nav.index a:hover { color: var(--accent); }
+nav.index .ix { font-variant-numeric: tabular-nums; color: var(--muted); width: 1ch; }
+
+.item { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 32px; padding-block: 56px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.item:first-of-type { margin-top: 48px; }
+.meta { display: flex; flex-direction: column; gap: 14px; align-self: start; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); }
+.num { margin: 0; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); letter-spacing: .04em; }
+h2 { margin: -6px 0 2px; font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4vw, 40px); line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+.meta img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); display: block; }
+.copy { appearance: none; border: 0; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 700 16px/1 var(--body);
+  min-height: 48px; padding: 0 24px; cursor: pointer; align-self: flex-start; transition: transform .12s cubic-bezier(.2,.8,.2,1); }
+.acts { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.live { color: var(--ink); font-weight: 600; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.live:hover { color: var(--accent); }
+.copy:active { transform: scale(.97); }
+.copy:focus-visible, .live:focus-visible, nav.index a:focus-visible, .prompt:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.copy.done { background: var(--ink); color: var(--bg); }
+.hint { margin: -4px 0 0; min-height: 1.5em; font-size: 14px; color: var(--muted); }
+
+.prompt { margin: 0; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 24px;
+  font: 400 13.5px/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 640px; overflow: auto; color: var(--ink); }
+.item:target .prompt { border-color: var(--accent); }
+.item:target h2 { color: var(--accent); }
+
+footer { margin-top: 24px; padding-top: 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; max-width: 70ch; }
+
+@media (max-width: 820px) {
+  .wrap { padding-block: 36px 56px; }
+  .item { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 40px; }
+  .meta { position: static; }
+  .acts { flex-direction: column; align-items: stretch; }
+  .live { justify-content: center; }
+  .prompt { max-height: 460px; padding: 18px; font-size: 13px; }
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Prompt library</p>
+    <h1>9 website aesthetics</h1>
+    <p class="lede">Each prompt builds a full homepage in one style, held to <b>Awwwards Site of the Day</b> standards. The AI scores its own work like a juror and fixes it before handing it over.</p>
+  </header>
+
+  <ol class="steps">
+    <li><b>1</b> Copy a prompt</li>
+    <li><b>2</b> Fill in the four [brackets]</li>
+    <li><b>3</b> Paste it into Claude</li>
+  </ol>
+
+  <nav class="index" aria-label="Prompts">
+      <a href="#liquid-glass"><span class="ix">1</span>Liquid glass</a>
+      <a href="#neo-brutalism"><span class="ix">2</span>Neo-brutalism</a>
+      <a href="#dot-matrix"><span class="ix">3</span>Dot matrix</a>
+      <a href="#mesh-gradient"><span class="ix">4</span>Mesh gradient</a>
+      <a href="#retro-futurism"><span class="ix">5</span>Retro futurism</a>
+      <a href="#neo-swiss"><span class="ix">6</span>Neo-Swiss</a>
+      <a href="#minimalism"><span class="ix">7</span>Minimalism</a>
+      <a href="#kinetic-type"><span class="ix">8</span>Kinetic type</a>
+      <a href="#bento"><span class="ix">9</span>Bento</a>
+  </nav>
+
+    <section class="item" id="liquid-glass" aria-labelledby="h-liquid-glass">
+      <div class="meta">
+        <p class="num">01</p>
+        <h2 id="h-liquid-glass">Liquid glass</h2>
+        <img src="img/01-liquid-glass.jpg" width="1200" height="750" loading="lazy" alt="Example homepage in the Liquid glass style, made with this prompt">
+        <div class="acts"><button class="copy" type="button" id="copy-liquid-glass" data-target="p-liquid-glass">Copy prompt</button>
+        <a class="live" href="sites/01-liquid-glass/">Open the live example</a></div>
+        <p class="hint" id="hint-liquid-glass" aria-live="polite"></p>
+      </div>
+      <pre class="prompt" id="p-liquid-glass" tabindex="0" aria-label="Liquid glass prompt">You are an award-level web designer. Build my homepage in Apple&#x27;s Liquid Glass style.
+
+MY SITE
+- Name: [brand name]
+- What it does, in one line: [what it does]
+- Who it&#x27;s for: [ideal customer]
+- Main action: [e.g. Start free / Book a call]
+
+THE LOOK
+- Light, bright and optimistic. Never dark.
+- Background: a vivid &quot;wallpaper&quot; of soft, overlapping colour fields (orange #FF9A3D, pink #FF5FA2, blue #3AA0FF, teal #2FD3B4) that reads like a blurred photo of colour, with flowing ribbon shapes. Not glowing blobs on black.
+- Glass panels on top: thick, wet-looking glass. backdrop-filter blur(24px) saturate(1.8), a white fill around 18 to 30% opacity, a bright specular highlight along the top edge, a soft inner shadow and slightly lensed edges. Rounded 28 to 36px.
+- Type: the system font stack (-apple-system, &quot;SF Pro Display&quot;, Helvetica Neue). One huge, tight headline (around 120px, -0.04em tracking). Set the second line in white &quot;glass type&quot; against the colour behind it.
+- Accent: iOS blue #0A7CFF for the single primary button only.
+
+LAYOUT
+1. A floating glass nav pill (logo, 4 links, primary button).
+2. Hero: headline and one plain-English sentence on the left; a glass product panel on the right showing my real product UI with real-looking data (list rows, statuses, avatars). Add one small floating glass &quot;notification&quot; card overlapping the panel.
+3. Three feature tiles in glass, each with a tiny working UI snippet, not an icon.
+4. A closing CTA band, then a minimal footer.
+
+SIGNATURE MOVE
+A single round glass &quot;lens&quot; bubble that magnifies what&#x27;s behind it, resting on the corner of the product panel.
+
+PAGE-LOAD INTRO (2.5 s, then still)
+The wallpaper blooms from washed-out to full colour; glass panels condense in (from slightly larger and blurred to crisp); a glint sweeps across each panel&#x27;s top edge; the nav pill drops in with a small spring; the lens drifts in last. Respect prefers-reduced-motion.
+
+DO NOT
+- Purple-to-blue gradient text, glowing orbs, dark glassmorphism over flat black
+- Emoji, sparkle icons, a &quot;New&quot; pill above the headline
+- Three identical icon cards, invented stats, fake testimonials or logo walls
+- Inter, Space Grotesk or Instrument Serif
+- Em dashes or buzzwords (&quot;seamless&quot;, &quot;supercharge&quot;, &quot;unlock&quot;)
+
+GOLD STANDARD: AWWWARDS SITE OF THE DAY
+Build this to be judged the way an Awwwards jury judges: Design 40%, Usability 30%, Creativity 20%, Content 10%, each scored 1 to 10. Solid professional work scores 7 and nobody remembers it. The target is 9 overall (Site of the Day level) with no category under 8.5.
+
+1. System first. Before any layout, write the design tokens as CSS variables: colours, a type scale on one ratio, spacing on a 4px/8px scale, radii, and motion durations and easings. Use only those. Any value off the system is a bug.
+2. Design (40%). Every value is chosen on purpose. Align optically, not just mathematically. Tighten tracking on large type, use tabular numerals for figures, text-wrap: balance on headings, no widows or orphans. Keep it consistent everywhere: the odd one out reads as a mistake.
+3. Usability (30%). Recompose the layout (don&#x27;t just shrink it) at 360, 390, 768, 1024, 1440 and 1920px. Touch targets at least 44px, visible focus states, WCAG AA contrast, semantic HTML with alt text and labels, no layout shift. Animate only transform and opacity so it holds 60fps, give every hover a touch equivalent, and ship a calm prefers-reduced-motion version. No heavy libraries.
+4. Creativity (20%). Name the obvious version of this page, then go past it. Give it one memorable moment a juror would screenshot.
+5. Content (10%). Say less. No subtitle that repeats the headline, no text describing what a visual already shows. Specific, plain sentences in my voice. Never invent numbers, customers or testimonials: leave a [placeholder] wherever I haven&#x27;t given you a real one.
+6. Motion. Every animation has a job, a tuned curve (never the default &quot;ease&quot;), and a named animation principle (anticipation, follow-through, slow in and out, arcs). Nothing loops unless it means something.
+7. Zero mistakes. No console errors, no leftover placeholder text except my brackets, a real &lt;title&gt; and meta description, an inline SVG favicon and social preview tags.
+
+OUTPUT
+One self-contained index.html: inline CSS and JS, Google Fonts allowed, no external images (draw everything in CSS or SVG).
+
+BEFORE YOU HAND IT OVER
+Judge it as a harsh Awwwards juror who has seen this year&#x27;s winners. Score Design, Usability, Creativity and Content 1 to 10 with one line of evidence each, then the weighted total. List every problem, biggest first, as &quot;what I see → why it hurts → the fix&quot;. Fix them and score again. Only hand over the file when it reaches 9 with nothing under 8.5, then show me the final scores and the moment you think would make a juror say &quot;wow&quot;.</pre>
+    </section>
+    <section class="item" id="neo-brutalism" aria-labelledby="h-neo-brutalism">
+      <div class="meta">
+        <p class="num">02</p>
+        <h2 id="h-neo-brutalism">Neo-brutalism</h2>
+        <img src="img/02-neo-brutalism.jpg" width="1200" height="750" loading="lazy" alt="Example homepage in the Neo-brutalism style, made with this prompt">
+        <div class="acts"><button class="copy" type="button" id="copy-neo-brutalism" data-target="p-neo-brutalism">Copy prompt</button>
+        <a class="live" href="sites/02-neo-brutalism/">Open the live example</a></div>
+        <p class="hint" id="hint-neo-brutalism" aria-live="polite"></p>
+      </div>
+      <pre class="prompt" id="p-neo-brutalism" tabindex="0" aria-label="Neo-brutalism prompt">You are an award-level web designer. Build my homepage in a neo-brutalist style (the Gumroad / Figma Community school).
+
+MY SITE
+- Name: [brand name]
+- What it does, in one line: [what it does]
+- Who it&#x27;s for: [ideal customer]
+- Main action: [e.g. Start free / Book a call]
+
+THE LOOK
+- Background: warm cream #FFF3DC with a faint dot grid.
+- Every element gets a 3px solid black (#0D0D0D) border and a hard, flat offset shadow: 6px 6px 0 #0D0D0D, no blur. Buttons press down (the shadow shrinks) on :active.
+- Loud flat colour blocks, no gradients: hot pink #FF4FA3, lime #B8F23C, yellow #FFD83D, cobalt #2F5BFF, orange #FF7A1A.
+- Type: Archivo Black for the headline (very large, tight), Bricolage Grotesque 500/700 for body, DM Mono for small labels in caps.
+- Corners: 10 to 14px radius, consistent everywhere.
+
+LAYOUT
+1. A thick-bordered nav bar with the active link in a yellow pill.
+2. Hero: the first headline line in black, the second line sitting inside a lime slab tilted about -2 degrees with its own border and shadow. One plain sentence and two pressable buttons.
+3. On the right, my real product shown as a cobalt panel with chunky outlined cards (for example a kanban: To do / Doing / Done with real-sounding tasks).
+4. Stickers: 2 or 3 small rotated labels stuck onto the hero (a real fact about my product, never an invented number).
+5. Features as big coloured blocks of unequal sizes, then a black CTA block, then the footer.
+
+SIGNATURE MOVE
+The tilted lime slab behind the second headline line, repeated once more on the closing CTA.
+
+PAGE-LOAD INTRO (2.3 s, then still)
+Things slam in under gravity: blocks drop and land with a hard bounce, each shadow &quot;stamps&quot; out from 0 offset as it lands, the slab slaps on tilted and wobbles to rest, the cards get thrown onto the board one by one, and the stickers squash on last. Respect prefers-reduced-motion.
+
+DO NOT
+- Gradients, blur, glassmorphism, soft drop shadows
+- Emoji, sparkle icons, a &quot;New&quot; pill
+- Inter, Space Grotesk or Instrument Serif
+- Invented stats, fake testimonials, fake logo walls
+- Em dashes or buzzwords
+
+GOLD STANDARD: AWWWARDS SITE OF THE DAY
+Build this to be judged the way an Awwwards jury judges: Design 40%, Usability 30%, Creativity 20%, Content 10%, each scored 1 to 10. Solid professional work scores 7 and nobody remembers it. The target is 9 overall (Site of the Day level) with no category under 8.5.
+
+1. System first. Before any layout, write the design tokens as CSS variables: colours, a type scale on one ratio, spacing on a 4px/8px scale, radii, and motion durations and easings. Use only those. Any value off the system is a bug.
+2. Design (40%). Every value is chosen on purpose. Align optically, not just mathematically. Tighten tracking on large type, use tabular numerals for figures, text-wrap: balance on headings, no widows or orphans. Keep it consistent everywhere: the odd one out reads as a mistake.
+3. Usability (30%). Recompose the layout (don&#x27;t just shrink it) at 360, 390, 768, 1024, 1440 and 1920px. Touch targets at least 44px, visible focus states, WCAG AA contrast, semantic HTML with alt text and labels, no layout shift. Animate only transform and opacity so it holds 60fps, give every hover a touch equivalent, and ship a calm prefers-reduced-motion version. No heavy libraries.
+4. Creativity (20%). Name the obvious version of this page, then go past it. Give it one memorable moment a juror would screenshot.
+5. Content (10%). Say less. No subtitle that repeats the headline, no text describing what a visual already shows. Specific, plain sentences in my voice. Never invent numbers, customers or testimonials: leave a [placeholder] wherever I haven&#x27;t given you a real one.
+6. Motion. Every animation has a job, a tuned curve (never the default &quot;ease&quot;), and a named animation principle (anticipation, follow-through, slow in and out, arcs). Nothing loops unless it means something.
+7. Zero mistakes. No console errors, no leftover placeholder text except my brackets, a real &lt;title&gt; and meta description, an inline SVG favicon and social preview tags.
+
+OUTPUT
+One self-contained index.html: inline CSS and JS, Google Fonts allowed, no external images (draw everything in CSS or SVG).
+
+BEFORE YOU HAND IT OVER
+Judge it as a harsh Awwwards juror who has seen this year&#x27;s winners. Score Design, Usability, Creativity and Content 1 to 10 with one line of evidence each, then the weighted total. List every problem, biggest first, as &quot;what I see → why it hurts → the fix&quot;. Fix them and score again. Only hand over the file when it reaches 9 with nothing under 8.5, then show me the final scores and the moment you think would make a juror say &quot;wow&quot;.</pre>
+    </section>
+    <section class="item" id="dot-matrix" aria-labelledby="h-dot-matrix">
+      <div class="meta">
+        <p class="num">03</p>
+        <h2 id="h-dot-matrix">Dot matrix</h2>
+        <img src="img/03-dot-matrix.jpg" width="1200" height="750" loading="lazy" alt="Example homepage in the Dot matrix style, made with this prompt">
+        <div class="acts"><button class="copy" type="button" id="copy-dot-matrix" data-target="p-dot-matrix">Copy prompt</button>
+        <a class="live" href="sites/03-dot-matrix/">Open the live example</a></div>
+        <p class="hint" id="hint-dot-matrix" aria-live="polite"></p>
+      </div>
+      <pre class="prompt" id="p-dot-matrix" tabindex="0" aria-label="Dot matrix prompt">You are an award-level web designer. Build my homepage in a dot-matrix style: Nothing Phone meets an airport departure board.
+
+MY SITE
+- Name: [brand name]
+- What it does, in one line: [what it does]
+- Who it&#x27;s for: [ideal customer]
+- Main action: [e.g. Start free / Book a call]
+
+THE LOOK
+- Near-black background #0A0A0A with a very faint dot grid over the whole page.
+- ONE signal colour only: Nothing red #FF2A1F. Everything else is off-white #F2F2EE and greys (#8C8C88, #262626).
+- Headline: the &quot;Doto&quot; Google font at heavy weight with its roundness axis at maximum, so every letter is built from round LED dots. Set the key word in red.
+- Everything else: JetBrains Mono, small sizes, wide letter-spacing, uppercase labels.
+- A red halftone dot field (dots that grow toward its centre) behind the hero&#x27;s right side.
+
+LAYOUT
+1. A thin nav: dot-matrix logo, numbered links (&quot;01 FEATURES&quot;), a red pill button.
+2. A status strip under the nav (&quot;SYSTEM NOMINAL / ALL PLANS UPDATING&quot; style, written about my product).
+3. Hero: the giant dot headline across two lines, a short mono paragraph, two buttons.
+4. My product as a DEPARTURES board: rows with a code, my real features or tasks in amber dot type, and a status column (BOARDING / DELAYED / ON TIME) mapped to real states in my product.
+5. Features as numbered mono spec rows with thin dividers, then the CTA and footer.
+
+SIGNATURE MOVE
+The departure board, with one status blinking red.
+
+PAGE-LOAD INTRO (2.5 s, then still)
+An LED board booting: the dot grid fades up, the headline lights up letter by letter left to right with a brief overbright flicker, the red word lights last, the halftone ripples out from its centre, and the mono labels type on. Respect prefers-reduced-motion.
+
+DO NOT
+- A second accent colour, gradients, glow effects, glassmorphism
+- Emoji or sparkle icons
+- Inter, Space Grotesk or Instrument Serif
+- Invented stats or fake logos
+- Em dashes or buzzwords
+
+GOLD STANDARD: AWWWARDS SITE OF THE DAY
+Build this to be judged the way an Awwwards jury judges: Design 40%, Usability 30%, Creativity 20%, Content 10%, each scored 1 to 10. Solid professional work scores 7 and nobody remembers it. The target is 9 overall (Site of the Day level) with no category under 8.5.
+
+1. System first. Before any layout, write the design tokens as CSS variables: colours, a type scale on one ratio, spacing on a 4px/8px scale, radii, and motion durations and easings. Use only those. Any value off the system is a bug.
+2. Design (40%). Every value is chosen on purpose. Align optically, not just mathematically. Tighten tracking on large type, use tabular numerals for figures, text-wrap: balance on headings, no widows or orphans. Keep it consistent everywhere: the odd one out reads as a mistake.
+3. Usability (30%). Recompose the layout (don&#x27;t just shrink it) at 360, 390, 768, 1024, 1440 and 1920px. Touch targets at least 44px, visible focus states, WCAG AA contrast, semantic HTML with alt text and labels, no layout shift. Animate only transform and opacity so it holds 60fps, give every hover a touch equivalent, and ship a calm prefers-reduced-motion version. No heavy libraries.
+4. Creativity (20%). Name the obvious version of this page, then go past it. Give it one memorable moment a juror would screenshot.
+5. Content (10%). Say less. No subtitle that repeats the headline, no text describing what a visual already shows. Specific, plain sentences in my voice. Never invent numbers, customers or testimonials: leave a [placeholder] wherever I haven&#x27;t given you a real one.
+6. Motion. Every animation has a job, a tuned curve (never the default &quot;ease&quot;), and a named animation principle (anticipation, follow-through, slow in and out, arcs). Nothing loops unless it means something.
+7. Zero mistakes. No console errors, no leftover placeholder text except my brackets, a real &lt;title&gt; and meta description, an inline SVG favicon and social preview tags.
+
+OUTPUT
+One self-contained index.html: inline CSS and JS, Google Fonts allowed, no external images (draw everything in CSS or SVG).
+
+BEFORE YOU HAND IT OVER
+Judge it as a harsh Awwwards juror who has seen this year&#x27;s winners. Score Design, Usability, Creativity and Content 1 to 10 with one line of evidence each, then the weighted total. List every problem, biggest first, as &quot;what I see → why it hurts → the fix&quot;. Fix them and score again. Only hand over the file when it reaches 9 with nothing under 8.5, then show me the final scores and the moment you think would make a juror say &quot;wow&quot;.</pre>
+    </section>
+    <section class="item" id="mesh-gradient" aria-labelledby="h-mesh-gradient">
+      <div class="meta">
+        <p class="num">04</p>
+        <h2 id="h-mesh-gradient">Mesh gradient</h2>
+        <img src="img/04-mesh-gradient.jpg" width="1200" height="750" loading="lazy" alt="Example homepage in the Mesh gradient style, made with this prompt">
+        <div class="acts"><button class="copy" type="button" id="copy-mesh-gradient" data-target="p-mesh-gradient">Copy prompt</button>
+        <a class="live" href="sites/04-mesh-gradient/">Open the live example</a></div>
+        <p class="hint" id="hint-mesh-gradient" aria-live="polite"></p>
+      </div>
+      <pre class="prompt" id="p-mesh-gradient" tabindex="0" aria-label="Mesh gradient prompt">You are an award-level web designer. Build my homepage around a mesh-gradient hero of Stripe-level quality.
+
+MY SITE
+- Name: [brand name]
+- What it does, in one line: [what it does]
+- Who it&#x27;s for: [ideal customer]
+- Main action: [e.g. Start free / Book a call]
+
+THE LOOK
+- A light page. The hero is a big rounded canvas (radius 28px, inset from the page edges) filled with a rich, smooth mesh built from 6 to 8 overlapping radial gradients: butter #FFE29A, apricot #FF8A5C, coral #FF6B55, a touch of rose, and ONE deep teal pool #0F5C5E in a lower corner for depth. NOT purple or blue.
+- The colour pools drift very slowly (a 20 to 30 s CSS loop). Add a faint grain layer so the gradient never bands.
+- Type: Manrope. Near-black ink #1A1512, a huge tight headline (around 120px, -0.045em), warm grey body #5B4F47.
+- Buttons: a black pill for the main action, a cream pill for the secondary one.
+
+LAYOUT
+1. Nav inside the mesh canvas: logo, 4 links, black pill button.
+2. Hero: the headline and one sentence on the left; on the right, my real product as a clean white card floating on the mesh and tilted about -1.6 degrees (for example a kanban with real-sounding tasks, tags and avatars).
+3. Wordmarks of real customers along the bottom of the canvas, only if they&#x27;re real. Otherwise leave that space empty.
+4. A second, smaller mesh band, tilted, holding 3 or 4 real numbers about my product.
+5. Features in plain white sections with lots of whitespace, then the CTA and footer.
+
+SIGNATURE MOVE
+The deep teal pool sitting under the warm colours: it makes the mesh look expensive instead of pastel.
+
+PAGE-LOAD INTRO (2.5 s, then the slow drift)
+The canvas starts as one flat peach; a soft blob of colour blooms out from the centre and each pool drifts to its place; the headline lines slide up from behind masks; the white card floats up and settles into its tilt; the cards inside land one by one. Respect prefers-reduced-motion.
+
+DO NOT
+- Purple or blue gradients, gradient text, glowing orbs on black
+- Emoji, sparkle icons, a &quot;New&quot; pill
+- Inter, Space Grotesk or Instrument Serif
+- Three identical icon cards, invented stats, fake testimonials
+- Em dashes or buzzwords
+
+GOLD STANDARD: AWWWARDS SITE OF THE DAY
+Build this to be judged the way an Awwwards jury judges: Design 40%, Usability 30%, Creativity 20%, Content 10%, each scored 1 to 10. Solid professional work scores 7 and nobody remembers it. The target is 9 overall (Site of the Day level) with no category under 8.5.
+
+1. System first. Before any layout, write the design tokens as CSS variables: colours, a type scale on one ratio, spacing on a 4px/8px scale, radii, and motion durations and easings. Use only those. Any value off the system is a bug.
+2. Design (40%). Every value is chosen on purpose. Align optically, not just mathematically. Tighten tracking on large type, use tabular numerals for figures, text-wrap: balance on headings, no widows or orphans. Keep it consistent everywhere: the odd one out reads as a mistake.
+3. Usability (30%). Recompose the layout (don&#x27;t just shrink it) at 360, 390, 768, 1024, 1440 and 1920px. Touch targets at least 44px, visible focus states, WCAG AA contrast, semantic HTML with alt text and labels, no layout shift. Animate only transform and opacity so it holds 60fps, give every hover a touch equivalent, and ship a calm prefers-reduced-motion version. No heavy libraries.
+4. Creativity (20%). Name the obvious version of this page, then go past it. Give it one memorable moment a juror would screenshot.
+5. Content (10%). Say less. No subtitle that repeats the headline, no text describing what a visual already shows. Specific, plain sentences in my voice. Never invent numbers, customers or testimonials: leave a [placeholder] wherever I haven&#x27;t given you a real one.
+6. Motion. Every animation has a job, a tuned curve (never the default &quot;ease&quot;), and a named animation principle (anticipation, follow-through, slow in and out, arcs). Nothing loops unless it means something.
+7. Zero mistakes. No console errors, no leftover placeholder text except my brackets, a real &lt;title&gt; and meta description, an inline SVG favicon and social preview tags.
+
+OUTPUT
+One self-contained index.html: inline CSS and JS, Google Fonts allowed, no external images (draw everything in CSS or SVG).
+
+BEFORE YOU HAND IT OVER
+Judge it as a harsh Awwwards juror who has seen this year&#x27;s winners. Score Design, Usability, Creativity and Content 1 to 10 with one line of evidence each, then the weighted total. List every problem, biggest first, as &quot;what I see → why it hurts → the fix&quot;. Fix them and score again. Only hand over the file when it reaches 9 with nothing under 8.5, then show me the final scores and the moment you think would make a juror say &quot;wow&quot;.</pre>
+    </section>
+    <section class="item" id="retro-futurism" aria-labelledby="h-retro-futurism">
+      <div class="meta">
+        <p class="num">05</p>
+        <h2 id="h-retro-futurism">Retro futurism</h2>
+        <img src="img/05-retro-futurism.jpg" width="1200" height="750" loading="lazy" alt="Example homepage in the Retro futurism style, made with this prompt">
+        <div class="acts"><button class="copy" type="button" id="copy-retro-futurism" data-target="p-retro-futurism">Copy prompt</button>
+        <a class="live" href="sites/05-retro-futurism/">Open the live example</a></div>
+        <p class="hint" id="hint-retro-futurism" aria-live="polite"></p>
+      </div>
+      <pre class="prompt" id="p-retro-futurism" tabindex="0" aria-label="Retro futurism prompt">You are an award-level web designer. Build my homepage in a 1970s retro-futurist style: a NASA mission brochure designed by Braun.
+
+MY SITE
+- Name: [brand name]
+- What it does, in one line: [what it does]
+- Who it&#x27;s for: [ideal customer]
+- Main action: [e.g. Start free / Book a call]
+
+THE LOOK
+- Cream paper #F1E3C6 with a light grain texture.
+- Warm 70s palette: burnt orange #D9541E, mustard #E4A72E, deep brown #3A2214, teal #2C7A73, sand #E8C99A.
+- Sunset stripe bands (mustard, orange, rust, brown) running the full width.
+- Thin orbit and arc line drawings, a planet with a ring, and a small rocket, all drawn in SVG.
+- Type: Michroma (wide, extended) for the headline in caps, the second line in orange; Syncopate for small headings; Space Mono for body and labels; VT323 for screen text.
+
+LAYOUT
+1. Nav: a planet logo, wide-tracked caps links, a dark brown pill button.
+2. A meta row under the nav (&quot;MISSION NO. 01 / [MY CATEGORY]&quot; style, using real facts only).
+3. Hero: the headline and a short mono paragraph on the left; on the right, my product as a CRT console: a brown rounded bezel, a dark screen with amber phosphor text listing my real features or tasks, then dials and toggle switches below.
+4. The sunset stripes under the hero, a round teal badge with one real number about my product.
+5. Features as &quot;flight hardware&quot; spec panels, then the CTA (&quot;Countdown begins&quot; style) and footer.
+
+SIGNATURE MOVE
+The CRT console with glowing amber text and scanlines.
+
+PAGE-LOAD INTRO (2.5 s, then still)
+A 1970s broadcast powering on: the stripes wipe in from the left one by one, the orbit lines draw themselves, the CRT goes dot, then a bright line, then a full screen, and the amber rows appear line by line with a flicker; the dials sweep to their values; the headline tracks in from very wide letter-spacing; the rocket arcs in. Respect prefers-reduced-motion.
+
+DO NOT
+- Neon, purple, gradients that aren&#x27;t part of the palette, glassmorphism
+- Emoji or sparkle icons
+- Inter, Space Grotesk or Instrument Serif
+- Invented stats, fake testimonials, fake logos
+- Em dashes or buzzwords
+
+GOLD STANDARD: AWWWARDS SITE OF THE DAY
+Build this to be judged the way an Awwwards jury judges: Design 40%, Usability 30%, Creativity 20%, Content 10%, each scored 1 to 10. Solid professional work scores 7 and nobody remembers it. The target is 9 overall (Site of the Day level) with no category under 8.5.
+
+1. System first. Before any layout, write the design tokens as CSS variables: colours, a type scale on one ratio, spacing on a 4px/8px scale, radii, and motion durations and easings. Use only those. Any value off the system is a bug.
+2. Design (40%). Every value is chosen on purpose. Align optically, not just mathematically. Tighten tracking on large type, use tabular numerals for figures, text-wrap: balance on headings, no widows or orphans. Keep it consistent everywhere: the odd one out reads as a mistake.
+3. Usability (30%). Recompose the layout (don&#x27;t just shrink it) at 360, 390, 768, 1024, 1440 and 1920px. Touch targets at least 44px, visible focus states, WCAG AA contrast, semantic HTML with alt text and labels, no layout shift. Animate only transform and opacity so it holds 60fps, give every hover a touch equivalent, and ship a calm prefers-reduced-motion version. No heavy libraries.
+4. Creativity (20%). Name the obvious version of this page, then go past it. Give it one memorable moment a juror would screenshot.
+5. Content (10%). Say less. No subtitle that repeats the headline, no text describing what a visual already shows. Specific, plain sentences in my voice. Never invent numbers, customers or testimonials: leave a [placeholder] wherever I haven&#x27;t given you a real one.
+6. Motion. Every animation has a job, a tuned curve (never the default &quot;ease&quot;), and a named animation principle (anticipation, follow-through, slow in and out, arcs). Nothing loops unless it means something.
+7. Zero mistakes. No console errors, no leftover placeholder text except my brackets, a real &lt;title&gt; and meta description, an inline SVG favicon and social preview tags.
+
+OUTPUT
+One self-contained index.html: inline CSS and JS, Google Fonts allowed, no external images (draw everything in CSS or SVG).
+
+BEFORE YOU HAND IT OVER
+Judge it as a harsh Awwwards juror who has seen this year&#x27;s winners. Score Design, Usability, Creativity and Content 1 to 10 with one line of evidence each, then the weighted total. List every problem, biggest first, as &quot;what I see → why it hurts → the fix&quot;. Fix them and score again. Only hand over the file when it reaches 9 with nothing under 8.5, then show me the final scores and the moment you think would make a juror say &quot;wow&quot;.</pre>
+    </section>
+    <section class="item" id="neo-swiss" aria-labelledby="h-neo-swiss">
+      <div class="meta">
+        <p class="num">06</p>
+        <h2 id="h-neo-swiss">Neo-Swiss</h2>
+        <img src="img/06-neo-swiss.jpg" width="1200" height="750" loading="lazy" alt="Example homepage in the Neo-Swiss style, made with this prompt">
+        <div class="acts"><button class="copy" type="button" id="copy-neo-swiss" data-target="p-neo-swiss">Copy prompt</button>
+        <a class="live" href="sites/06-neo-swiss/">Open the live example</a></div>
+        <p class="hint" id="hint-neo-swiss" aria-live="polite"></p>
+      </div>
+      <pre class="prompt" id="p-neo-swiss" tabindex="0" aria-label="Neo-Swiss prompt">You are an award-level web designer. Build my homepage in a modern Swiss / International Typographic Style.
+
+MY SITE
+- Name: [brand name]
+- What it does, in one line: [what it does]
+- Who it&#x27;s for: [ideal customer]
+- Main action: [e.g. Start free / Book a call]
+
+THE LOOK
+- White #FFFFFF, black #0A0A0A, and ONE signal colour: Swiss red #E30613. Greys only for small captions (#6D6D6D).
+- A strict 12-column grid that stays faintly visible as hairline columns (#E9E9E9) across the whole page.
+- Type: Archivo only. A huge, tight headline (weight 800, around 200px, -0.05em, line-height 0.85), flush left, ragged right. Small 14 to 16px captions in two-line stacks.
+- No rounded corners, no shadows, no cards. Structure comes from thin black rules and the grid.
+
+LAYOUT
+1. Nav: the logo on the left, links placed on grid columns, a black square button with an arrow.
+2. A caption row under the nav: four small two-line captions on columns 1, 4, 7 and 10 (what it is, what it does, the version or date, the location).
+3. Hero: an asymmetric composition. A huge red circle bleeding off the right edge, a black square on the grid, the giant two-line headline with red square full stops, and a short sentence with two square buttons above it.
+4. A rule, then real customer wordmarks spread across the columns (only if they&#x27;re real).
+5. Numbered sections (&quot;01 Features&quot;, &quot;02 Numbers&quot;, &quot;03 Start&quot;): my product as a strict typographic table with numbered rows and thin progress bars, then the CTA and footer.
+
+SIGNATURE MOVE
+The red square full stops and the red circle cut off by the edge of the page.
+
+PAGE-LOAD INTRO (2.5 s, then still)
+A poster being set: the grid lines draw down the page, the rules extend from the left, each headline word rises from behind a hard mask, the square steps into place column by column, the red circle slides in from the right edge, and the red full stops pop last. Mechanical expo ease-out, no bounce, no fades. Respect prefers-reduced-motion.
+
+DO NOT
+- Rounded corners, shadows, gradients, glassmorphism
+- A second accent colour, emoji, icons as decoration
+- Inter, Space Grotesk or Instrument Serif
+- Invented stats or fake logos
+- Em dashes or buzzwords
+
+GOLD STANDARD: AWWWARDS SITE OF THE DAY
+Build this to be judged the way an Awwwards jury judges: Design 40%, Usability 30%, Creativity 20%, Content 10%, each scored 1 to 10. Solid professional work scores 7 and nobody remembers it. The target is 9 overall (Site of the Day level) with no category under 8.5.
+
+1. System first. Before any layout, write the design tokens as CSS variables: colours, a type scale on one ratio, spacing on a 4px/8px scale, radii, and motion durations and easings. Use only those. Any value off the system is a bug.
+2. Design (40%). Every value is chosen on purpose. Align optically, not just mathematically. Tighten tracking on large type, use tabular numerals for figures, text-wrap: balance on headings, no widows or orphans. Keep it consistent everywhere: the odd one out reads as a mistake.
+3. Usability (30%). Recompose the layout (don&#x27;t just shrink it) at 360, 390, 768, 1024, 1440 and 1920px. Touch targets at least 44px, visible focus states, WCAG AA contrast, semantic HTML with alt text and labels, no layout shift. Animate only transform and opacity so it holds 60fps, give every hover a touch equivalent, and ship a calm prefers-reduced-motion version. No heavy libraries.
+4. Creativity (20%). Name the obvious version of this page, then go past it. Give it one memorable moment a juror would screenshot.
+5. Content (10%). Say less. No subtitle that repeats the headline, no text describing what a visual already shows. Specific, plain sentences in my voice. Never invent numbers, customers or testimonials: leave a [placeholder] wherever I haven&#x27;t given you a real one.
+6. Motion. Every animation has a job, a tuned curve (never the default &quot;ease&quot;), and a named animation principle (anticipation, follow-through, slow in and out, arcs). Nothing loops unless it means something.
+7. Zero mistakes. No console errors, no leftover placeholder text except my brackets, a real &lt;title&gt; and meta description, an inline SVG favicon and social preview tags.
+
+OUTPUT
+One self-contained index.html: inline CSS and JS, Google Fonts allowed, no external images (draw everything in CSS or SVG).
+
+BEFORE YOU HAND IT OVER
+Judge it as a harsh Awwwards juror who has seen this year&#x27;s winners. Score Design, Usability, Creativity and Content 1 to 10 with one line of evidence each, then the weighted total. List every problem, biggest first, as &quot;what I see → why it hurts → the fix&quot;. Fix them and score again. Only hand over the file when it reaches 9 with nothing under 8.5, then show me the final scores and the moment you think would make a juror say &quot;wow&quot;.</pre>
+    </section>
+    <section class="item" id="minimalism" aria-labelledby="h-minimalism">
+      <div class="meta">
+        <p class="num">07</p>
+        <h2 id="h-minimalism">Minimalism</h2>
+        <img src="img/07-minimalism.jpg" width="1200" height="750" loading="lazy" alt="Example homepage in the Minimalism style, made with this prompt">
+        <div class="acts"><button class="copy" type="button" id="copy-minimalism" data-target="p-minimalism">Copy prompt</button>
+        <a class="live" href="sites/07-minimalism/">Open the live example</a></div>
+        <p class="hint" id="hint-minimalism" aria-live="polite"></p>
+      </div>
+      <pre class="prompt" id="p-minimalism" tabindex="0" aria-label="Minimalism prompt">You are an award-level web designer. Build my homepage in a strict minimalist style, in the spirit of Dieter Rams and Teenage Engineering.
+
+MY SITE
+- Name: [brand name]
+- What it does, in one line: [what it does]
+- Who it&#x27;s for: [ideal customer]
+- Main action: [e.g. Start free / Book a call]
+
+THE LOOK
+- Warm off-white #F2F0EA, near-black ink #1B1A17, warm greys (#8B877E, #B5B0A5, #DCD8CE for hairlines).
+- ONE accent, used once: a small orange dot #E8501A.
+- Type: Geist only, weights 400 and 500. Small sizes (15 to 17px body). The headline is moderate (around 90px, -0.04em) and its second line is greyed back to #B5B0A5.
+- No shadows, gradients, cards, icons or borders except 1px hairlines.
+
+LAYOUT
+1. Nav: a tiny circle logo and the name, four grey links, &quot;Try [name] →&quot; as plain text.
+2. Hero, on a calm grid: a small label line (&quot;[Name]  [category], version 1&quot;), the two-line headline, one sentence, a black pill button and a plain underlined text link.
+3. The focal point: one precise, quiet product graphic on the right, like a Braun dial (a week dial with tick marks, day labels and a hand), with the single orange dot marking the one thing that matters. Three tiny captions under it.
+4. A hairline, then customer wordmarks in grey (only if they&#x27;re real).
+5. Features as a quiet three-column list of plain text, then a one-line CTA and a one-line footer.
+
+SIGNATURE MOVE
+The single orange dot, and nothing else in colour on the whole page.
+
+PAGE-LOAD INTRO (2.8 s, then still)
+Almost nothing moves, on purpose: text lines fade up 6px one after another with a long ease, the hairlines draw from left to right, the dial&#x27;s ticks appear in one clockwise sweep, the hand turns slowly to its position, and the orange dot appears last with a tiny scale. Respect prefers-reduced-motion.
+
+DO NOT
+- A second colour, shadows, gradients, cards, icons
+- Emoji or sparkle icons
+- Inter, Space Grotesk or Instrument Serif
+- Empty-looking sections: every space needs a clear focal point
+- Invented stats, em dashes or buzzwords
+
+GOLD STANDARD: AWWWARDS SITE OF THE DAY
+Build this to be judged the way an Awwwards jury judges: Design 40%, Usability 30%, Creativity 20%, Content 10%, each scored 1 to 10. Solid professional work scores 7 and nobody remembers it. The target is 9 overall (Site of the Day level) with no category under 8.5.
+
+1. System first. Before any layout, write the design tokens as CSS variables: colours, a type scale on one ratio, spacing on a 4px/8px scale, radii, and motion durations and easings. Use only those. Any value off the system is a bug.
+2. Design (40%). Every value is chosen on purpose. Align optically, not just mathematically. Tighten tracking on large type, use tabular numerals for figures, text-wrap: balance on headings, no widows or orphans. Keep it consistent everywhere: the odd one out reads as a mistake.
+3. Usability (30%). Recompose the layout (don&#x27;t just shrink it) at 360, 390, 768, 1024, 1440 and 1920px. Touch targets at least 44px, visible focus states, WCAG AA contrast, semantic HTML with alt text and labels, no layout shift. Animate only transform and opacity so it holds 60fps, give every hover a touch equivalent, and ship a calm prefers-reduced-motion version. No heavy libraries.
+4. Creativity (20%). Name the obvious version of this page, then go past it. Give it one memorable moment a juror would screenshot.
+5. Content (10%). Say less. No subtitle that repeats the headline, no text describing what a visual already shows. Specific, plain sentences in my voice. Never invent numbers, customers or testimonials: leave a [placeholder] wherever I haven&#x27;t given you a real one.
+6. Motion. Every animation has a job, a tuned curve (never the default &quot;ease&quot;), and a named animation principle (anticipation, follow-through, slow in and out, arcs). Nothing loops unless it means something.
+7. Zero mistakes. No console errors, no leftover placeholder text except my brackets, a real &lt;title&gt; and meta description, an inline SVG favicon and social preview tags.
+
+OUTPUT
+One self-contained index.html: inline CSS and JS, Google Fonts allowed, no external images (draw everything in CSS or SVG).
+
+BEFORE YOU HAND IT OVER
+Judge it as a harsh Awwwards juror who has seen this year&#x27;s winners. Score Design, Usability, Creativity and Content 1 to 10 with one line of evidence each, then the weighted total. List every problem, biggest first, as &quot;what I see → why it hurts → the fix&quot;. Fix them and score again. Only hand over the file when it reaches 9 with nothing under 8.5, then show me the final scores and the moment you think would make a juror say &quot;wow&quot;.</pre>
+    </section>
+    <section class="item" id="kinetic-type" aria-labelledby="h-kinetic-type">
+      <div class="meta">
+        <p class="num">08</p>
+        <h2 id="h-kinetic-type">Kinetic type</h2>
+        <img src="img/08-kinetic-type.jpg" width="1200" height="750" loading="lazy" alt="Example homepage in the Kinetic type style, made with this prompt">
+        <div class="acts"><button class="copy" type="button" id="copy-kinetic-type" data-target="p-kinetic-type">Copy prompt</button>
+        <a class="live" href="sites/08-kinetic-type/">Open the live example</a></div>
+        <p class="hint" id="hint-kinetic-type" aria-live="polite"></p>
+      </div>
+      <pre class="prompt" id="p-kinetic-type" tabindex="0" aria-label="Kinetic type prompt">You are an award-level web designer. Build my homepage where typography IS the design.
+
+MY SITE
+- Name: [brand name]
+- What it does, in one line: [what it does]
+- Who it&#x27;s for: [ideal customer]
+- Main action: [e.g. Start free / Book a call]
+
+THE LOOK
+- Two colours only: near-black #0C0C0B and acid lime #D7FF2E.
+- Type: &quot;Anybody&quot;, a Google variable font with width and weight axes, for everything big; JetBrains Mono for small labels.
+- The headline is gigantic (around 290px), filling the screen edge to edge and cropped by the edges. Alternate solid lime words with outlined words (a 2px lime stroke, transparent fill). Solid words are wide and black-weight; outlined words are condensed.
+
+LAYOUT
+1. Nav: a bold lime wordmark, tiny mono links, a solid lime button.
+2. Hero: my 2 to 4 word headline split across two huge rows (a solid word and an outlined word on each row).
+3. A lime ribbon tilted about 4 degrees cutting across the headline, scrolling my tagline in black caps with diamond separators. Two more full-width ribbons lower down, scrolling in opposite directions.
+4. One sentence, a round rotating text badge (&quot;START FREE / NO CARD&quot; style, true for my product) and two buttons.
+5. Features kept minimal: each one a single huge word with one small mono line, then the CTA (&quot;[Name]. Now.&quot; style) and the footer.
+
+SIGNATURE MOVE
+The outlined words &quot;breathe&quot;: their width axis stretches and squeezes on a slow loop.
+
+PAGE-LOAD INTRO (2.7 s, then the loops)
+A title sequence: each giant word flies in along its own axis with heavy momentum and overshoot, morphing width and weight from an extreme to its final value as it lands; the tilted ribbon whips in rotating to its angle; the nav slams down; the badge stamps in. It must still read as motion in a single screenshot. Respect prefers-reduced-motion.
+
+DO NOT
+- A third colour, gradients, glow, glassmorphism, photos
+- Emoji or sparkle icons
+- Inter, Space Grotesk or Instrument Serif
+- Invented stats, em dashes or buzzwords
+
+GOLD STANDARD: AWWWARDS SITE OF THE DAY
+Build this to be judged the way an Awwwards jury judges: Design 40%, Usability 30%, Creativity 20%, Content 10%, each scored 1 to 10. Solid professional work scores 7 and nobody remembers it. The target is 9 overall (Site of the Day level) with no category under 8.5.
+
+1. System first. Before any layout, write the design tokens as CSS variables: colours, a type scale on one ratio, spacing on a 4px/8px scale, radii, and motion durations and easings. Use only those. Any value off the system is a bug.
+2. Design (40%). Every value is chosen on purpose. Align optically, not just mathematically. Tighten tracking on large type, use tabular numerals for figures, text-wrap: balance on headings, no widows or orphans. Keep it consistent everywhere: the odd one out reads as a mistake.
+3. Usability (30%). Recompose the layout (don&#x27;t just shrink it) at 360, 390, 768, 1024, 1440 and 1920px. Touch targets at least 44px, visible focus states, WCAG AA contrast, semantic HTML with alt text and labels, no layout shift. Animate only transform and opacity so it holds 60fps, give every hover a touch equivalent, and ship a calm prefers-reduced-motion version. No heavy libraries.
+4. Creativity (20%). Name the obvious version of this page, then go past it. Give it one memorable moment a juror would screenshot.
+5. Content (10%). Say less. No subtitle that repeats the headline, no text describing what a visual already shows. Specific, plain sentences in my voice. Never invent numbers, customers or testimonials: leave a [placeholder] wherever I haven&#x27;t given you a real one.
+6. Motion. Every animation has a job, a tuned curve (never the default &quot;ease&quot;), and a named animation principle (anticipation, follow-through, slow in and out, arcs). Nothing loops unless it means something.
+7. Zero mistakes. No console errors, no leftover placeholder text except my brackets, a real &lt;title&gt; and meta description, an inline SVG favicon and social preview tags.
+
+OUTPUT
+One self-contained index.html: inline CSS and JS, Google Fonts allowed, no external images (draw everything in CSS or SVG).
+
+BEFORE YOU HAND IT OVER
+Judge it as a harsh Awwwards juror who has seen this year&#x27;s winners. Score Design, Usability, Creativity and Content 1 to 10 with one line of evidence each, then the weighted total. List every problem, biggest first, as &quot;what I see → why it hurts → the fix&quot;. Fix them and score again. Only hand over the file when it reaches 9 with nothing under 8.5, then show me the final scores and the moment you think would make a juror say &quot;wow&quot;.</pre>
+    </section>
+    <section class="item" id="bento" aria-labelledby="h-bento">
+      <div class="meta">
+        <p class="num">09</p>
+        <h2 id="h-bento">Bento</h2>
+        <img src="img/09-bento.jpg" width="1200" height="750" loading="lazy" alt="Example homepage in the Bento style, made with this prompt">
+        <div class="acts"><button class="copy" type="button" id="copy-bento" data-target="p-bento">Copy prompt</button>
+        <a class="live" href="sites/09-bento/">Open the live example</a></div>
+        <p class="hint" id="hint-bento" aria-live="polite"></p>
+      </div>
+      <pre class="prompt" id="p-bento" tabindex="0" aria-label="Bento prompt">You are an award-level web designer. Build my homepage as an Apple-keynote bento grid.
+
+MY SITE
+- Name: [brand name]
+- What it does, in one line: [what it does]
+- Who it&#x27;s for: [ideal customer]
+- Main action: [e.g. Start free / Book a call]
+
+THE LOOK
+- A light neutral background #F5F5F7, ink #1D1D1F, grey #8A8A90.
+- Tiles: mostly white, 28px corners, no borders and no shadows; one black tile and one tinted tile for rhythm.
+- One accent blue #0A66FF for the main button and selected states, plus green #1AA260 only where something means &quot;good&quot; or &quot;fast&quot;.
+- Type: Geist for everything, Geist Mono for small caps labels (&quot;THE PLAN&quot;, &quot;FAST&quot;). A big tight headline (around 120px, -0.045em) with the second line in grey.
+
+LAYOUT
+1. Nav: logo, 4 links, a black pill button.
+2. A short hero: the two-line headline on the left; one sentence and two buttons on the right.
+3. The bento grid starts straight away, sized by what each tile holds, not as a template:
+   - a large tile with my real product UI (sidebar, list rows with tags, dates, avatars),
+   - a tall black tile with one huge number about my product and a small bar chart in green,
+   - tiles for each feature, each with a real mini-UI (a lock, a mini week calendar flagging something late, an uptime strip),
+   - a tile of customer wordmarks only if they&#x27;re real, and a CTA tile.
+4. A one-line footer.
+
+SIGNATURE MOVE
+The black stat tile: one enormous number with a tiny chart, the only dark element on the page.
+
+PAGE-LOAD INTRO (2.6 s, then still)
+Keynote calm: the headline lines rise from behind masks, then the tiles assemble in a diagonal wave from the top left (each scaling up from 0.92 with opacity), the chart bars grow one by one, the big number rolls up like an odometer (clip each digit), and the list rows slide in last. Respect prefers-reduced-motion.
+
+DO NOT
+- Tiles sized before you know their content, identical tile sizes
+- Gradient text, glowing blobs, glassmorphism, emoji, sparkle icons
+- Inter, Space Grotesk or Instrument Serif
+- Invented stats, fake testimonials, em dashes or buzzwords
+
+GOLD STANDARD: AWWWARDS SITE OF THE DAY
+Build this to be judged the way an Awwwards jury judges: Design 40%, Usability 30%, Creativity 20%, Content 10%, each scored 1 to 10. Solid professional work scores 7 and nobody remembers it. The target is 9 overall (Site of the Day level) with no category under 8.5.
+
+1. System first. Before any layout, write the design tokens as CSS variables: colours, a type scale on one ratio, spacing on a 4px/8px scale, radii, and motion durations and easings. Use only those. Any value off the system is a bug.
+2. Design (40%). Every value is chosen on purpose. Align optically, not just mathematically. Tighten tracking on large type, use tabular numerals for figures, text-wrap: balance on headings, no widows or orphans. Keep it consistent everywhere: the odd one out reads as a mistake.
+3. Usability (30%). Recompose the layout (don&#x27;t just shrink it) at 360, 390, 768, 1024, 1440 and 1920px. Touch targets at least 44px, visible focus states, WCAG AA contrast, semantic HTML with alt text and labels, no layout shift. Animate only transform and opacity so it holds 60fps, give every hover a touch equivalent, and ship a calm prefers-reduced-motion version. No heavy libraries.
+4. Creativity (20%). Name the obvious version of this page, then go past it. Give it one memorable moment a juror would screenshot.
+5. Content (10%). Say less. No subtitle that repeats the headline, no text describing what a visual already shows. Specific, plain sentences in my voice. Never invent numbers, customers or testimonials: leave a [placeholder] wherever I haven&#x27;t given you a real one.
+6. Motion. Every animation has a job, a tuned curve (never the default &quot;ease&quot;), and a named animation principle (anticipation, follow-through, slow in and out, arcs). Nothing loops unless it means something.
+7. Zero mistakes. No console errors, no leftover placeholder text except my brackets, a real &lt;title&gt; and meta description, an inline SVG favicon and social preview tags.
+
+OUTPUT
+One self-contained index.html: inline CSS and JS, Google Fonts allowed, no external images (draw everything in CSS or SVG).
+
+BEFORE YOU HAND IT OVER
+Judge it as a harsh Awwwards juror who has seen this year&#x27;s winners. Score Design, Usability, Creativity and Content 1 to 10 with one line of evidence each, then the weighted total. List every problem, biggest first, as &quot;what I see → why it hurts → the fix&quot;. Fix them and score again. Only hand over the file when it reaches 9 with nothing under 8.5, then show me the final scores and the moment you think would make a juror say &quot;wow&quot;.</pre>
+    </section>
+
+  <footer><a class="live" href="sites/00-ai-slop/">See the AI-made "before" page</a><br>Every example picture was built by Claude from one prompt for a made-up app called Flowly. Your page will use your own name, product and colours where the prompt allows.</footer>
+</div>
+
+<script>
+function goToHash() {
+  const id = decodeURIComponent((location.hash || '').slice(1));
+  const el = id && document.getElementById(id);
+  if (el) el.scrollIntoView({ block: 'start' });
+}
+window.addEventListener('hashchange', goToHash);
+if (document.readyState === 'complete') goToHash(); else window.addEventListener('load', goToHash);
+document.querySelectorAll('.copy').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const pre = document.getElementById(btn.dataset.target);
+    const hint = document.getElementById('hint-' + btn.dataset.target.slice(2));
+    const text = pre.textContent;
+    const done = () => {
+      btn.textContent = 'Copied'; btn.classList.add('done'); hint.textContent = 'Now paste it into Claude.';
+      setTimeout(() => { btn.textContent = 'Copy prompt'; btn.classList.remove('done'); }, 2200);
+    };
+    const fallback = () => {
+      const r = document.createRange(); r.selectNodeContents(pre);
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      hint.textContent = 'Selected. Use Copy (or Cmd+C) to copy it.';
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
+    } catch (e) { fallback(); }
+  });
+});
+</script>
+</body>
+</html>

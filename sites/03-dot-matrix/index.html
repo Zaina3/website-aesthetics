@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowly / Plan less. Ship more.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a; --panel:#111; --line:#262626; --ink:#f2f2ee; --dim:#7a7a76; --faint:#3a3a38;
+    --red:#ff2a1f; --amber:#ffb000;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-variation-settings:inherit}
+  html,body{background:var(--bg)}
+  body{font-variation-settings:"ROND" 100;color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+  .dot{font-family:"Doto",monospace;font-weight:900;letter-spacing:.02em}
+  .wrap{width:1360px;margin:0 auto;position:relative}
+  /* global dot grid */
+  .grid-bg{position:absolute;inset:0;background-image:radial-gradient(circle,#2a2a2a 1.1px,transparent 1.3px);background-size:16px 16px;pointer-events:none}
+  .steps>div{background:#0a0a0a;padding:6px 10px}
+  .cap{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--dim)}
+  .red{color:var(--red)}
+
+  /* NAV */
+  nav{display:flex;align-items:center;justify-content:space-between;height:76px;border-bottom:1px solid var(--line);position:relative;z-index:2}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo svg{display:block}
+  .logo b{font-family:"Doto";font-weight:900;font-size:30px;letter-spacing:.04em}
+  nav ul{display:flex;gap:40px;list-style:none}
+  nav li{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--dim)}
+  nav li::before{content:"0" counter(n) " ";counter-increment:n;color:var(--faint)}
+  nav ul{counter-reset:n}
+  .btn{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 20px;border-radius:999px;font:500 12px "JetBrains Mono";text-transform:uppercase;letter-spacing:.14em;text-decoration:none;color:var(--ink);border:1px solid #444}
+  .btn.solid{background:var(--red);border-color:var(--red);color:#0a0a0a;font-weight:700}
+  .btn .pip{width:7px;height:7px;border-radius:50%;background:currentColor}
+
+  /* HERO */
+  .hero{position:relative;padding:36px 0 56px}
+  .meta-row{display:flex;justify-content:space-between;position:relative;z-index:2}
+  .meta-row span{display:flex;gap:10px;align-items:center}
+  .live{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(255,42,31,.2);animation:blink 1.2s steps(2) infinite}
+  @keyframes blink{50%{opacity:.25}}
+  h1{font-family:"Doto";font-weight:900;font-size:176px;line-height:.9;white-space:nowrap;letter-spacing:-.01em;margin-top:28px;position:relative;z-index:2;text-transform:uppercase}
+  h1 .l2{display:block;padding-left:330px}
+  h1 .l2 em{font-style:normal;color:var(--red)}
+  .hero-bottom{display:grid;grid-template-columns:420px 1fr;gap:60px;margin-top:36px;position:relative;z-index:2;align-items:end}
+  .sub{font-size:16px;line-height:1.6;color:#cfcfca;max-width:420px}
+  .ctas{display:flex;gap:12px;margin-top:28px}
+  /* halftone field */
+  .halftone{position:absolute;right:-60px;top:140px;width:680px;height:620px;z-index:1;
+    background-image:radial-gradient(circle,var(--red) 0,var(--red) var(--r,2px),transparent calc(var(--r,2px) + .5px));
+    background-size:14px 14px;
+    -webkit-mask-image:radial-gradient(circle at 58% 62%,#000 0,#000 16%,rgba(0,0,0,.55) 38%,rgba(0,0,0,.15) 58%,transparent 70%);
+            mask-image:radial-gradient(circle at 58% 62%,#000 0,#000 16%,rgba(0,0,0,.55) 38%,rgba(0,0,0,.15) 58%,transparent 70%);
+    opacity:.9}
+  .halftone.b{--r:4px;background-size:14px 14px;-webkit-mask-image:radial-gradient(circle at 58% 62%,#000 0,#000 10%,transparent 26%);mask-image:radial-gradient(circle at 58% 62%,#000 0,#000 10%,transparent 26%)}
+
+  /* proof strip */
+  .proof{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);border-bottom:1px solid var(--line);height:72px;margin-top:0;position:relative;z-index:2;background:var(--bg)}
+  .proof .names{display:flex;gap:64px}
+  .proof .names b{font-family:"Doto";font-weight:900;font-size:26px;color:#8c8c88;letter-spacing:.06em;text-transform:uppercase}
+
+  /* BOARD */
+  .board-sec{padding:96px 0 40px;position:relative}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}
+  .sec-head h2{font-family:"Doto";font-weight:900;font-size:64px;line-height:1;text-transform:uppercase}
+  .board{background:#050505;border:1px solid var(--line);border-radius:18px;padding:0;overflow:hidden;position:relative}
+  .board::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px)}
+  .bhead{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--line)}
+  .bhead .clock{font-family:"Doto";font-weight:900;font-size:34px;color:var(--amber)}
+  .cols,.row{display:grid;grid-template-columns:150px 1fr 190px 180px 250px;align-items:center;padding:0 28px}
+  .cols{height:44px;border-bottom:1px solid var(--line)}
+  .row{height:84px;border-bottom:1px dashed #1f1f1f}
+  .row:last-child{border-bottom:0}
+  .row .t{font-family:"Doto";font-weight:900;font-size:32px;color:var(--amber);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+  .row .id{font-family:"Doto";font-weight:900;font-size:28px;color:#6d6d69}
+  .row .who{font-family:"Doto";font-weight:700;font-size:28px;color:#bdbdb7;text-transform:uppercase}
+  .row .gate{font-family:"Doto";font-weight:900;font-size:28px;color:#bdbdb7}
+  .st{font-family:"Doto";font-weight:900;font-size:30px;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+  .st i{width:12px;height:12px;border-radius:50%;background:currentColor;display:inline-block}
+  .st.on{color:#e8e8e2}
+  .st.board-s{color:var(--red);animation:blink 1s steps(2) infinite}
+  .st.delay{color:var(--red)}
+  .st.prog{color:var(--amber)}
+  .st.hire{color:#8c8c88}
+
+  /* FEATURES */
+  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:40px 0 16px}
+  .feat{background:var(--panel);border-radius:18px;padding:30px;min-height:360px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  .feat h3{font-family:"Doto";font-weight:900;font-size:76px;line-height:1;text-transform:uppercase}
+  .feat p{font-size:15px;line-height:1.6;color:#c4c4be;max-width:330px}
+  .feat .top{display:flex;justify-content:space-between}
+  .glyph{position:absolute;right:28px;top:70px}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:80px}
+  .stat{padding:40px 28px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-family:"Doto";font-weight:900;font-size:110px;line-height:1;letter-spacing:-.02em}
+  .stat span{display:block;margin-top:14px}
+
+  /* CTA */
+  .cta{position:relative;padding:140px 0 120px;text-align:left;overflow:hidden}
+  .cta h2{font-family:"Doto";font-weight:900;font-size:150px;line-height:.9;text-transform:uppercase;position:relative;z-index:2}
+  .cta h2 em{font-style:normal;color:var(--red)}
+  .cta .row2{display:flex;justify-content:space-between;align-items:center;margin-top:48px;position:relative;z-index:2}
+  footer{border-top:1px solid var(--line);height:72px;display:flex;align-items:center;justify-content:space-between}
+</style>
+</head>
+<body>
+<div style="position:relative;overflow:hidden">
+<div class="grid-bg"></div>
+<div class="wrap">
+  <nav>
+    <div class="logo">
+      <!-- 5x5 dot mark: F -->
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+        <g fill="#f2f2ee">
+          <circle cx="3" cy="3" r="2.4"/><circle cx="9" cy="3" r="2.4"/><circle cx="15" cy="3" r="2.4"/><circle cx="21" cy="3" r="2.4"/><circle cx="27" cy="3" r="2.4"/>
+          <circle cx="3" cy="9" r="2.4"/>
+          <circle cx="3" cy="15" r="2.4"/><circle cx="9" cy="15" r="2.4"/><circle cx="15" cy="15" r="2.4"/>
+          <circle cx="3" cy="21" r="2.4"/>
+          <circle cx="3" cy="27" r="2.4"/>
+        </g>
+        <circle cx="27" cy="27" r="2.4" fill="#ff2a1f"/>
+      </svg>
+      <b>FLOWLY</b>
+    </div>
+    <ul><li>Features</li><li>Pricing</li><li>Integrations</li><li>Blog</li></ul>
+    <a class="btn solid" href="#"><span class="pip"></span>Try Flowly</a>
+  </nav>
+
+  <section class="hero">
+    <div class="halftone"></div><div class="halftone b"></div>
+    <div class="meta-row cap">
+      <span><i class="live"></i>System nominal / all plans updating</span>
+      <span>Ref. FLW-2026 / Build 4.0.1</span>
+      <span>51.5072 N / 0.1276 W</span>
+    </div>
+    <h1>Plan less.<span class="l2">Ship <em>more.</em></span></h1>
+    <div class="hero-bottom">
+      <div>
+        <p class="sub">Flowly turns your team's scattered tasks, docs and chats into one plan that updates itself.</p>
+        <div class="ctas">
+          <a class="btn solid" href="#"><span class="pip"></span>Start free</a>
+          <a class="btn" href="#">See how it works &rarr;</a>
+        </div>
+      </div>
+      <div></div>
+    </div>
+  </section>
+</div>
+</div>
+
+<div class="wrap">
+  <div class="proof">
+    <span class="cap">Used by 10,000 teams</span>
+    <div class="names"><b>Acmecorp</b><b>Globex</b><b>Nimbus</b><b>Vertexa</b><b>Quantia</b></div>
+  </div>
+
+  <section class="board-sec">
+    <div class="sec-head">
+      <h2>Departures</h2>
+      <span class="cap">Board 01 / Product team / This week</span>
+    </div>
+    <div class="board">
+      <div class="bhead">
+        <span class="cap"><span class="red">&#9679;</span>&nbsp; Flowly live plan / auto-updated 12 sec ago</span>
+        <span class="clock">09:41</span>
+      </div>
+      <div class="cols cap"><span>Flight</span><span>Task</span><span>Crew</span><span>Gate</span><span>Status</span></div>
+      <div class="row"><span class="id">FL 201</span><span class="t">Launch v2 pricing page</span><span class="who">Web</span><span class="gate">DUE FRI</span><span class="st board-s"><i></i>Boarding</span></div>
+      <div class="row"><span class="id">FL 202</span><span class="t">Fix onboarding email</span><span class="who">Maya</span><span class="gate">WED</span><span class="st delay"><i></i>Delayed</span></div>
+      <div class="row"><span class="id">FL 203</span><span class="t">Q4 roadmap review</span><span class="who">Leads</span><span class="gate">THU</span><span class="st prog"><i></i>In progress</span></div>
+      <div class="row"><span class="id">FL 204</span><span class="t">Migrate billing to Stripe</span><span class="who">Dev</span><span class="gate">NOV 30</span><span class="st on"><i></i>On time</span></div>
+      <div class="row"><span class="id">FL 205</span><span class="t">Hire 2 designers</span><span class="who">People</span><span class="gate">DEC</span><span class="st hire"><i></i>Hiring</span></div>
+    </div>
+  </section>
+
+  <section class="feats">
+    <div class="feat">
+      <div class="top"><span class="cap">F.01</span><span class="cap">&lt; 100 ms</span></div>
+      <svg class="glyph" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><pattern id="d1" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="3" fill="#ff2a1f"/></pattern></defs>
+        <polygon points="66,6 18,66 54,66 42,114 102,48 64,48 84,6" fill="url(#d1)"/>
+      </svg>
+      <div><h3>Fast</h3><p style="margin-top:16px">Every screen loads in under 100 ms, even with 50,000 tasks.</p></div>
+    </div>
+    <div class="feat">
+      <div class="top"><span class="cap">F.02</span><span class="cap">SOC 2 Type II</span></div>
+      <svg class="glyph" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><pattern id="d2" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="3" fill="#f2f2ee"/></pattern></defs>
+        <path d="M30 54 V36 a30 30 0 0 1 60 0 V54 h-14 V36 a16 16 0 0 0 -32 0 V54z" fill="url(#d2)"/>
+        <rect x="18" y="54" width="84" height="60" fill="url(#d2)"/>
+        <circle cx="60" cy="80" r="7" fill="#ff2a1f"/>
+      </svg>
+      <div><h3>Private</h3><p style="margin-top:16px">Encrypted end to end. SOC 2 Type II.</p></div>
+    </div>
+    <div class="feat">
+      <div class="top"><span class="cap">F.03</span><span class="cap">Reads your week</span></div>
+      <svg class="glyph" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><pattern id="d3" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="3" fill="#f2f2ee"/></pattern></defs>
+        <circle cx="60" cy="60" r="54" fill="url(#d3)"/>
+        <circle cx="60" cy="60" r="40" fill="#111"/>
+        <rect x="56" y="26" width="8" height="38" fill="#ff2a1f"/><rect x="56" y="56" width="28" height="8" fill="#ff2a1f"/>
+      </svg>
+      <div><h3>Smart</h3><p style="margin-top:16px">Flowly reads your week and tells you what's late before it is.</p></div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><b>10<span class="red" style="display:inline;margin:0">x</span></b><span class="cap">Faster planning</span></div>
+    <div class="stat"><b>99.9</b><span class="cap">% Uptime</span></div>
+    <div class="stat"><b>50K<span class="red" style="display:inline;margin:0">+</span></b><span class="cap">People</span></div>
+    <div class="stat"><b>24/7</b><span class="cap">Support</span></div>
+  </section>
+
+  <section class="cta">
+    <div class="halftone" style="top:20px;right:-120px;width:560px;height:560px"></div>
+    <span class="cap">Next departure / Mon 09:00</span>
+    <h2 style="margin-top:24px">Your next sprint<br>starts <em>Monday.</em></h2>
+    <div class="row2">
+      <a class="btn solid" href="#"><span class="pip"></span>Start free</a>
+      <span class="cap">No card / Cancel anytime / Setup in 4 min</span>
+    </div>
+  </section>
+
+  <footer class="cap"><span>&copy; 2026 Flowly</span><span>Designed for teams that ship</span><span class="red">&#9679; All systems on time</span></footer>
+</div>
+<script>document.documentElement.setAttribute("data-h",document.documentElement.scrollHeight)</script>
+<script>
+  // ---- Intro: LED board boot. Content is visible by default; the intro only hides via fill:'both'.
+  (function(){
+    try { CSS.registerProperty({ name: '--r', syntax: '<length>', inherits: false, initialValue: '2px' }); } catch (e) {}
+    // wrap every non-space character of el's text in its own span (spaces stay text nodes, so layout is identical)
+    function split(el, cls){
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+      while (walk.nextNode()) nodes.push(walk.currentNode);
+      nodes.forEach(n => {
+        if (!n.textContent.trim()) return;
+        // one inline wrapper per text node, so flex parents (meta labels, buttons) still see a single item
+        const frag = document.createElement('span'); frag.style.display = 'inline';
+        for (const c of n.textContent) {
+          if (/\s/.test(c)) frag.appendChild(document.createTextNode(c));
+          else { const s = document.createElement('span'); s.className = cls; s.style.display = 'inline'; s.textContent = c; frag.appendChild(s); }
+        }
+        n.parentNode.replaceChild(frag, n);
+      });
+    }
+    split(document.querySelector('h1'), 'led');
+    split(document.querySelector('.logo b'), 'led');
+    document.querySelectorAll('.hero .meta-row span, nav li, .hero .sub, .hero .ctas .btn').forEach(el => split(el, 'tch'));
+  })();
+
+  window.playIntro = function(){
+    const A = (el, kf, o) => el.animate(kf, Object.assign({ fill: 'both' }, o));
+    const UNLIT = '#1d1d1b';
+    // 1. dot grid powers up with a mains flicker
+    A(document.querySelector('.grid-bg'), [
+      { opacity: 0 }, { opacity: .9, offset: .25 }, { opacity: .15, offset: .4 }, { opacity: 1, offset: .55 }, { opacity: .6, offset: .7 }, { opacity: 1 }
+    ], { duration: 420, easing: 'linear' });
+
+    // 2. LED characters: unlit dots -> flick -> overbright -> settle
+    function light(span, delay, hot){
+      const fin = getComputedStyle(span).color;
+      const glow = hot ? 'rgba(255,60,40,.95)' : 'rgba(255,255,245,.9)';
+      const over = hot ? '#ffd2c8' : '#ffffff';
+      A(span, [
+        { color: UNLIT, textShadow: '0 0 0 rgba(0,0,0,0)' },
+        { color: over, textShadow: `0 0 ${hot?46:30}px ${glow}, 0 0 ${hot?10:6}px ${glow}`, offset: .12 },
+        { color: UNLIT, textShadow: '0 0 0 rgba(0,0,0,0)', offset: .22 },
+        { color: over, textShadow: `0 0 ${hot?60:34}px ${glow}, 0 0 ${hot?12:8}px ${glow}`, offset: .34 },
+        { color: fin, textShadow: `0 0 ${hot?24:12}px ${glow}`, offset: .6 },
+        { color: fin, textShadow: '0 0 0 rgba(0,0,0,0)' }
+      ], { duration: hot ? 620 : 460, delay, easing: 'linear' });
+    }
+    const h1 = [...document.querySelectorAll('h1 .led')];
+    const hot = h1.filter(s => s.closest('em'));
+    const cold = h1.filter(s => !s.closest('em'));
+    cold.forEach((s, i) => light(s, 180 + i * 62, false));
+    const hotStart = 180 + cold.length * 62 + 180;
+    hot.forEach((s, i) => light(s, hotStart + i * 55, true));
+    document.querySelectorAll('.logo b .led').forEach((s, i) => light(s, 60 + i * 45, false));
+
+    // logo mark: dots light up one by one, red pip last
+    document.querySelectorAll('.logo svg circle').forEach((c, i, all) => A(c, [
+      { opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: .2, offset: .5 }, { opacity: 1 }
+    ], { duration: 160, delay: i === all.length - 1 ? 520 : 40 + i * 32, easing: 'linear' }));
+
+    // 3. red halftone ripples out from its centre: dots swell, overshoot, settle
+    document.querySelectorAll('.hero .halftone').forEach((h, k) => {
+      const r = k ? 4 : 2, start = hotStart + 60 + k * 120;
+      A(h, [
+        { clipPath: 'circle(0px at 58% 62%)' },
+        { clipPath: 'circle(950px at 58% 62%)' }
+      ], { duration: 1150, delay: start, easing: 'cubic-bezier(.2,.7,.25,1)' });
+      A(h, [
+        { '--r': '0px' }, { '--r': (r * 1.9) + 'px', offset: .35 }, { '--r': (r * .7) + 'px', offset: .65 }, { '--r': r + 'px' }
+      ], { duration: 1150, delay: start, easing: 'ease-out' });
+    });
+
+    // 4. mono labels type on, one character at a time
+    const type = (sel, t0, step) => document.querySelectorAll(sel).forEach((s, i) =>
+      A(s, [{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: t0 + i * step, easing: 'steps(1,end)' }));
+    document.querySelectorAll('.hero .meta-row > span').forEach((sp, k) => type_(sp, 220 + k * 140, 16));
+    function type_(el, t0, step){ el.querySelectorAll('.tch').forEach((s, i) =>
+      A(s, [{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: t0 + i * step, easing: 'steps(1,end)' })); }
+    document.querySelectorAll('nav li').forEach((li, k) => type_(li, 260 + k * 110, 28));
+    A(document.querySelector('.meta-row .live'), [{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: 220, easing: 'steps(1,end)' });
+    type_(document.querySelector('.hero .sub'), hotStart + 260, 11);
+
+    // 5. buttons: frame flicks on, then the label types
+    const ctaT = hotStart + 260 + 92 * 11 - 120;
+    document.querySelectorAll('nav .btn, .hero .ctas .btn').forEach((b, k) => {
+      const t = k === 0 ? 420 : ctaT + (k - 1) * 160;
+      A(b, [{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: .15, offset: .5 }, { opacity: 1 }], { duration: 200, delay: t, easing: 'linear' });
+    });
+    type_(document.querySelector('nav .btn'), 0, 0);
+    document.querySelectorAll('.hero .ctas .btn').forEach((b, k) => type_(b, ctaT + k * 160 + 80, 18));
+  };
+  if (!window.__RECORDING__ && !location.search.includes('nointro')) window.playIntro();
+</script>
+</body>
+</html>

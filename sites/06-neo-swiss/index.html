@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Flowly. Plan less. Ship more.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a0a; --paper:#ffffff; --red:#E30613; --grid:rgba(10,10,10,.075); --mute:#6d6d6d;
+    --m:48px; --g:24px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--paper)}
+  body{font-family:Archivo,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);
+    -webkit-font-smoothing:antialiased;position:relative;width:1440px;overflow-x:hidden;font-feature-settings:"tnum" 1}
+  a{color:inherit;text-decoration:none}
+
+  /* visible 12-column grid */
+  .cols{position:absolute;inset:0 var(--m);display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);pointer-events:none;z-index:0}
+  .cols i{border-left:1px solid var(--grid);border-right:1px solid var(--grid)}
+
+  .row{position:relative;z-index:1;margin:0 var(--m);display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g)}
+  .rule{border-top:1px solid var(--ink)}
+  .cap{font-size:12px;line-height:1.35;font-weight:500;letter-spacing:.01em}
+  .cap.m{color:var(--mute)}
+
+  /* nav */
+  nav.row{height:76px;align-items:center;font-size:15px;font-weight:600}
+  .logo{grid-column:1/3;display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;letter-spacing:-.045em}
+  .logo svg{width:26px;height:26px;display:block}
+  nav .l1{grid-column:5}
+  nav .l2{grid-column:6}
+  nav .l3{grid-column:7/9}
+  nav .l4{grid-column:9}
+  nav .try{grid-column:11/13;justify-self:end;background:var(--ink);color:#fff;padding:12px 18px;font-weight:600;display:flex;gap:28px}
+
+  /* hero */
+  .hero{height:824px;position:relative;align-content:start}
+  .hero .meta{grid-column:1/13;display:grid;grid-template-columns:subgrid;padding-top:14px}
+  .hero .meta span:nth-child(1){grid-column:1/3}
+  .hero .meta span:nth-child(2){grid-column:4/6}
+  .hero .meta span:nth-child(3){grid-column:7/9}
+  .hero .meta span:nth-child(4){grid-column:11/13;text-align:right}
+  .disc{position:absolute;z-index:0;width:612px;height:612px;border-radius:50%;background:var(--red);right:-160px;top:60px}
+  .sq{position:absolute;z-index:0;width:114px;height:114px;background:var(--ink);left:calc(var(--m) + 6*(90px + 24px));top:118px}
+  .sub{grid-column:1/5;margin-top:112px;font-size:23px;line-height:1.22;font-weight:600;letter-spacing:-.015em}
+  .btns{grid-column:1/7;display:flex;gap:0;margin-top:30px}
+  .btn{display:flex;justify-content:space-between;align-items:center;gap:40px;padding:15px 18px;font-weight:600;font-size:16px;border:1.5px solid var(--ink);min-width:204px}
+  .btn.solid{background:var(--ink);color:#fff}
+  .btn.line{margin-left:-1.5px}
+  h1{grid-column:1/13;margin-top:34px;font-weight:800;font-size:212px;line-height:.82;letter-spacing:-.062em;position:relative;margin-left:-12px}
+  h1 .dot{color:var(--red)}
+  h1 .w{display:block}
+  .fig{position:absolute;right:var(--m);top:610px;text-align:right;z-index:2;color:#fff}
+
+  .proof{position:absolute;left:0;right:0;bottom:0}
+  .proof .row{height:78px;align-items:center;border-top:1px solid var(--ink);margin:0}
+  .proof .lbl{grid-column:1/3;font-size:13px;font-weight:600;line-height:1.25}
+  .proof .wm{font-size:22px;font-weight:800;letter-spacing:-.05em}
+  .wm.a{grid-column:4/6}.wm.b{grid-column:6/8;font-weight:500;letter-spacing:-.02em}.wm.c{grid-column:8/10;font-style:italic}
+  .wm.d{grid-column:10/12;letter-spacing:.06em;font-size:17px;font-weight:700}.wm.e{grid-column:12/13;justify-self:end;font-weight:600}
+
+  /* sections */
+  section{position:relative;z-index:1;padding-top:120px}
+  .shead{margin:0 var(--m);display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);border-top:4px solid var(--ink);padding-top:16px;align-items:start}
+  .shead .n{grid-column:1/2;font-size:16px;font-weight:800;color:var(--red)}
+  .shead .t{grid-column:2/4;font-size:16px;font-weight:800}
+  .shead .d{grid-column:7/11;font-size:15px;line-height:1.4;font-weight:500}
+  .shead .r{grid-column:12/13;text-align:right}
+  h2{font-weight:800;font-size:96px;line-height:.9;letter-spacing:-.055em}
+
+  /* board table */
+  .board .row.title{margin-top:64px}
+  .board h2{grid-column:1/10}
+  .board .note{grid-column:10/13;align-self:end;font-size:15px;line-height:1.4;font-weight:500}
+  table{margin:56px var(--m) 0;width:calc(100% - 2*var(--m));border-collapse:collapse;position:relative;z-index:1;table-layout:fixed}
+  th{font-size:12px;font-weight:600;text-align:left;padding:0 0 12px;border-bottom:2px solid var(--ink);color:var(--ink)}
+  td{font-size:20px;font-weight:500;padding:20px 0 19px;border-bottom:1px solid var(--ink);letter-spacing:-.01em;vertical-align:middle}
+  td.no{font-size:14px;font-weight:600}
+  td.task{font-weight:700;font-size:26px;letter-spacing:-.03em}
+  td.late{color:var(--red);font-weight:700}
+  .bar{height:10px;background:#e9e9e9;width:180px;position:relative;display:inline-block;vertical-align:middle;margin-right:14px}
+  .bar b{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+  .bar.r b{background:var(--red)}
+  td.pct{font-size:15px;font-weight:600}
+
+  /* features */
+  .feat .grid{margin:72px var(--m) 0;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g)}
+  .f{grid-column:span 4;padding-right:40px}
+  .f .k{font-size:13px;font-weight:700;color:var(--red);margin-bottom:22px}
+  .f h3{font-size:104px;font-weight:800;letter-spacing:-.06em;line-height:.85;padding-bottom:22px;border-bottom:1px solid var(--ink)}
+  .f p{font-size:21px;line-height:1.3;font-weight:500;letter-spacing:-.012em;margin-top:18px;max-width:330px}
+  .f svg{display:block;width:90px;height:90px;margin-bottom:34px}
+
+  /* numbers */
+  .nums .grid{margin:64px var(--m) 0;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g)}
+  .s{grid-column:span 3;border-top:1px solid var(--ink);padding-top:14px}
+  .s .l{font-size:14px;font-weight:600}
+  .s b{display:block;font-size:132px;font-weight:800;letter-spacing:-.07em;line-height:.9;margin-top:34px;margin-left:-6px}
+  .s:first-child b{color:var(--red)}
+
+  /* cta */
+  .cta{margin-top:140px;position:relative;z-index:1;background:var(--red);color:#fff;overflow:hidden}
+  .cta .row{height:620px;align-content:space-between;padding:22px 0 48px}
+  .cta .top{grid-column:1/13;display:grid;grid-template-columns:subgrid;font-size:16px;font-weight:800}
+  .cta .top span:nth-child(1){grid-column:1}
+  .cta .top span:nth-child(2){grid-column:2/4}
+  .cta .top span:nth-child(3){grid-column:12;text-align:right}
+  .cta h2{grid-column:1/11;font-size:168px;line-height:.84;letter-spacing:-.065em;margin-left:-8px}
+  .cta .go{grid-column:11/13;align-self:end;justify-self:end;background:var(--ink);color:#fff;padding:18px 20px;font-size:18px;font-weight:600;display:flex;gap:44px;min-width:220px;justify-content:space-between}
+  .cta .ring{position:absolute;width:520px;height:520px;border:2px solid rgba(255,255,255,.9);border-radius:50%;right:-130px;top:-190px}
+  .cta .cols i{border-color:rgba(255,255,255,.18)}
+
+  footer .row{height:84px;align-items:center;font-size:13px;font-weight:600}
+  footer .a{grid-column:1/3}
+  footer .b{grid-column:5/7}
+  footer .c{grid-column:7/9}
+  footer .d{grid-column:11/13;text-align:right}
+</style>
+</head>
+<body>
+<div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<nav class="row rule-b">
+  <div class="logo">
+    <svg viewBox="0 0 26 26"><rect x="0" y="0" width="13" height="26" fill="#0a0a0a"/><path d="M13 0a13 13 0 0 1 0 26z" fill="#E30613"/></svg>
+    Flowly
+  </div>
+  <a class="l1" href="#">Features</a>
+  <a class="l2" href="#">Pricing</a>
+  <a class="l3" href="#">Integrations</a>
+  <a class="l4" href="#">Blog</a>
+  <a class="try" href="#"><span>Try Flowly</span><span>→</span></a>
+</nav>
+
+<header class="hero row rule">
+  <div class="disc"></div>
+  <div class="sq"></div>
+  <div class="meta cap">
+    <span>Flowly<br>Planning software</span>
+    <span>Tasks, docs and chats<br>in one plan</span>
+    <span>Release 4.2<br>November 2026</span>
+    <span>Zürich / New York</span>
+  </div>
+  <p class="sub">Flowly turns your team's scattered tasks, docs and chats into one plan that updates itself.</p>
+  <div class="btns">
+    <a class="btn solid" href="#"><span>Start free</span><span>→</span></a>
+    <a class="btn line" href="#"><span>See how it works</span><span>↓</span></a>
+  </div>
+  <h1><span class="w">Plan less<span class="dot">.</span></span><span class="w">Ship more<span class="dot">.</span></span></h1>
+  <div class="proof">
+    <div class="row">
+      <div class="lbl">Used by<br>10,000 teams</div>
+      <span class="wm a">Acmecorp</span>
+      <span class="wm b">Globex</span>
+      <span class="wm c">Nimbus</span>
+      <span class="wm d">VERTEXA</span>
+      <span class="wm e">Quantia</span>
+    </div>
+  </div>
+</header>
+
+<section class="board">
+  <div class="shead"><span class="n">01</span><span class="t">The plan</span><span class="d">One table, written by your tools. Flowly reads the chat, the doc and the ticket, then keeps this list true.</span><span class="r cap">Week 48</span></div>
+  <div class="row title">
+    <h2>This week, at a glance.</h2>
+    <p class="note">Updated 2 minutes ago. Five open items, one at risk, nothing forgotten.</p>
+  </div>
+  <table>
+    <colgroup><col style="width:7%"><col style="width:33%"><col style="width:11%"><col style="width:13%"><col style="width:15%"><col style="width:13%"><col style="width:8%"></colgroup>
+    <thead><tr><th>No.</th><th>Task</th><th>Owner</th><th>Team</th><th>Status</th><th>Progress</th><th style="text-align:right">Due</th></tr></thead>
+    <tbody>
+      <tr><td class="no">001</td><td class="task">Launch v2 pricing page</td><td>Sam</td><td>Growth</td><td class="late">Due Fri</td><td><span class="bar r"><b style="width:82%"></b></span></td><td style="text-align:right">28.11</td></tr>
+      <tr><td class="no">002</td><td class="task">Fix onboarding email</td><td>Maya</td><td>Lifecycle</td><td>Open</td><td><span class="bar"><b style="width:35%"></b></span></td><td style="text-align:right">02.12</td></tr>
+      <tr><td class="no">003</td><td class="task">Q4 roadmap review</td><td>Priya</td><td>Product</td><td>In progress</td><td><span class="bar"><b style="width:60%"></b></span></td><td style="text-align:right">04.12</td></tr>
+      <tr><td class="no">004</td><td class="task">Migrate billing to Stripe</td><td>Dev</td><td>Platform</td><td>In progress</td><td><span class="bar"><b style="width:48%"></b></span></td><td style="text-align:right">09.12</td></tr>
+      <tr><td class="no">005</td><td class="task">Hire 2 designers</td><td>Jonas</td><td>Design</td><td>Hiring</td><td><span class="bar"><b style="width:20%"></b></span></td><td style="text-align:right">15.12</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="feat">
+  <div class="shead"><span class="n">02</span><span class="t">Features</span><span class="d">Three things, done properly.</span><span class="r cap">2.1 to 2.3</span></div>
+  <div class="grid">
+    <div class="f">
+      <svg viewBox="0 0 90 90"><rect x="0" y="0" width="90" height="90" fill="#0a0a0a"/><rect x="45" y="0" width="45" height="45" fill="#E30613"/></svg>
+      <div class="k">2.1</div>
+      <h3>Fast</h3>
+      <p>Every screen loads in under 100 ms, even with 50,000 tasks.</p>
+    </div>
+    <div class="f">
+      <svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="45" fill="#0a0a0a"/><rect x="34" y="34" width="22" height="22" fill="#fff"/></svg>
+      <div class="k">2.2</div>
+      <h3>Private</h3>
+      <p>Encrypted end to end. SOC 2 Type II.</p>
+    </div>
+    <div class="f">
+      <svg viewBox="0 0 90 90"><path d="M0 90 L90 90 L90 0 Z" fill="#0a0a0a"/><circle cx="30" cy="30" r="16" fill="#E30613"/></svg>
+      <div class="k">2.3</div>
+      <h3>Smart</h3>
+      <p>Flowly reads your week and tells you what's late before it is.</p>
+    </div>
+  </div>
+</section>
+
+<section class="nums">
+  <div class="shead"><span class="n">03</span><span class="t">Numbers</span><span class="d">Measured across every Flowly workspace, 2026.</span><span class="r cap">Fig. 3</span></div>
+  <div class="grid">
+    <div class="s"><span class="l">Faster planning</span><b>10x</b></div>
+    <div class="s"><span class="l">Uptime</span><b>99.9</b></div>
+    <div class="s"><span class="l">People</span><b>50K+</b></div>
+    <div class="s"><span class="l">Support</span><b>24/7</b></div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ring"></div>
+  <div class="row">
+    <div class="top"><span>04</span><span>Start</span><span>Free</span></div>
+    <h2>Your next sprint starts Monday.</h2>
+    <a class="go" href="#"><span>Start free</span><span>→</span></a>
+  </div>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="a">© 2026 Flowly</span>
+    <span class="b">Features</span>
+    <span class="c">Pricing</span>
+    <span class="d">Integrations · Blog</span>
+  </div>
+</footer>
+<script>
+  // Split headline lines into words (inline-blocks render identically) so each can be set on its own.
+  document.querySelectorAll('h1 .w').forEach(line => {
+    line.innerHTML = line.innerHTML.replace(/^(\S+) (.+)$/, '<span class="wd" style="display:inline-block">$1</span> <span class="wd" style="display:inline-block">$2</span>');
+  });
+  document.querySelectorAll('h1 .dot').forEach(d => d.style.display = 'inline-block');
+
+  // Intro: a poster being set. Grid first, rules, type from behind hard masks, then the shapes, full stops last.
+  window.playIntro = function () {
+    const OUT = 'cubic-bezier(.16,1,.3,1)';          // strong ease-out, no overshoot
+    const go = (el, kf, delay, dur, easing = OUT) => el.animate(kf, { duration: dur, delay, easing, fill: 'both' });
+
+    // 1. the 12 columns draw down the page (only the top 900px matter, then release the rest)
+    const H = document.body.scrollHeight;
+    document.querySelectorAll('body > .cols i').forEach((el, i) => el.animate([
+      { clipPath: `inset(0 0 ${H}px 0)`, easing: 'cubic-bezier(.5,0,.15,1)' },
+      { clipPath: `inset(0 0 ${H - 900}px 0)`, offset: .999 },
+      { clipPath: 'inset(0 0 0px 0)' }
+    ], { duration: 620, delay: i * 28, easing: 'linear', fill: 'both' }));
+    // drawn as dark construction lines, then knocked back to the faint grid once the type is in
+    document.querySelectorAll('body > .cols i').forEach((el, i) => el.animate([
+      { borderColor: 'rgba(10,10,10,.55)' }, { borderColor: 'rgba(10,10,10,.55)', offset: .55 }, { borderColor: 'rgba(10,10,10,.075)' }
+    ], { duration: 1500, delay: i * 28, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' }));
+
+    // 2. thin rules extend across (drawn line over the real border, border hidden until the line lands)
+    const rule = (host, delay) => {
+      const ln = document.createElement('i');
+      ln.style.cssText = 'position:absolute;left:0;right:0;top:-1px;height:1px;background:#0a0a0a;z-index:3;transform-origin:0 0;pointer-events:none';
+      host.appendChild(ln);
+      go(ln, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], delay, 640, 'cubic-bezier(.7,0,.2,1)');
+      host.animate([{ borderTopColor: 'transparent' }, { borderTopColor: 'transparent', offset: .999 }, { borderTopColor: '#0a0a0a' }],
+        { duration: 640, delay, fill: 'both' });
+    };
+    rule(document.querySelector('.hero'), 120);
+    rule(document.querySelector('.proof .row'), 300);
+
+    // 3. small type is set: hard left-to-right wipes, column by column
+    const wipe = (sel, start, step, dur = 320) => document.querySelectorAll(sel).forEach((el, i) =>
+      go(el, [{ clipPath: 'inset(-12px 100% -12px -12px)' }, { clipPath: 'inset(-12px -12px -12px -12px)' }], start + i * step, dur));
+    wipe('nav .logo, nav a', 260, 45);
+    wipe('.hero .meta span', 420, 60);
+
+    // 4. the huge words rise from behind a fixed mask at their own baseline
+    // (line 1's mask sits just under its baseline; line 2 rises from behind the proof rule)
+    const D = 380;
+    document.querySelectorAll('h1 .wd').forEach((el, i) => {
+      const b = i < 2 ? 10 : 41;
+      go(el, [
+        { transform: `translateY(${D}px)`, clipPath: `inset(-140px -60px ${D - b}px -60px)` },
+        { transform: 'translateY(0)', clipPath: `inset(-140px -60px ${-b}px -60px)` }
+      ], [300, 410, 600, 710][i], 640);
+    });
+
+    // 5. sub copy and buttons, then the black square snaps along the grid, column by column
+    wipe('.sub', 1000, 0, 420);
+    wipe('.btns .btn', 1120, 90, 300);
+    const sq = document.querySelector('.sq');
+    sq.animate([{ visibility: 'hidden' }, { visibility: 'visible' }], { duration: 1, delay: 1180, fill: 'both' });
+    go(sq, [{ transform: 'translateX(-456px)' }, { transform: 'translateX(0)' }], 1180, 440, 'steps(4, end)');
+
+    // 6. the red disc slides in from the right edge
+    go(document.querySelector('.disc'), [{ transform: 'translateX(980px)' }, { transform: 'translateX(0)' }], 1080, 900);
+
+    // 7. wordmarks, then the red full stops pop last
+    wipe('.proof .lbl, .proof .wm', 1500, 60, 300);
+    document.querySelectorAll('h1 .dot').forEach((el, i) => {
+      el.style.transformOrigin = '50% 78%';
+      go(el, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], 2150 + i * 170, 220, 'cubic-bezier(.2,.9,.3,1)');
+    });
+  };
+  if (!window.__RECORDING__ && !location.search.includes('nointro')) window.playIntro();
+</script>
+</body>
+</html>

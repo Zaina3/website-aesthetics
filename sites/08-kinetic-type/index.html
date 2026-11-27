@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowly / Plan less. Ship more.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0c0c0b;--lime:#d7ff2e;--lime-dim:rgba(215,255,46,.55)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--ink)}
+  body{color:var(--lime);font-family:"Anybody",sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  .mono{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .K{font-family:"Anybody";text-transform:uppercase;line-height:.78;white-space:nowrap}
+  .fill{color:var(--lime)}
+  .out{color:transparent;-webkit-text-stroke:2.5px var(--lime)}
+  .inv{background:var(--lime);color:var(--ink)}
+
+  /* NAV */
+  nav{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:2px solid var(--lime);position:relative;z-index:5;background:var(--ink)}
+  .logo{display:flex;align-items:center;gap:10px;font:900 26px "Anybody";font-variation-settings:"wdth" 150;letter-spacing:-.02em;text-transform:uppercase}
+  nav ul{display:flex;gap:36px;list-style:none}
+  .btn{display:inline-flex;align-items:center;height:44px;padding:0 22px;font:800 15px "Anybody";font-variation-settings:"wdth" 130;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;border:2px solid var(--lime);color:var(--lime)}
+  .btn.solid{background:var(--lime);color:var(--ink)}
+
+  /* HERO */
+  .hero{position:relative;height:836px;overflow:hidden}
+  .line{position:absolute;left:0;display:flex;align-items:baseline;gap:0}
+  .l1{top:22px;left:-14px}
+  .l2{top:390px;left:-4px}
+  .w{display:inline-block;font-weight:900}
+  .w.a{font-size:290px;font-variation-settings:"wdth" 112;letter-spacing:-.04em}
+  .w.b{font-size:290px;font-variation-settings:"wdth" 60;letter-spacing:-.02em;animation:breathe 3.2s cubic-bezier(.7,0,.3,1) infinite alternate}
+  .w.c{font-size:290px;font-variation-settings:"wdth" 60;letter-spacing:-.02em;animation:breathe 3.2s cubic-bezier(.7,0,.3,1) infinite alternate-reverse}
+  .w.d{font-size:290px;font-variation-settings:"wdth" 108;letter-spacing:-.04em;font-style:italic}
+  @keyframes breathe{from{font-variation-settings:"wdth" 50}to{font-variation-settings:"wdth" 92}}
+
+  .band{position:absolute;left:-100px;right:-100px;top:300px;height:84px;transform:rotate(-4deg);background:var(--lime);color:var(--ink);overflow:hidden;z-index:3;display:flex;align-items:center;box-shadow:0 0 0 6px var(--ink)}
+  .track{display:flex;flex:none;animation:slide 22s linear infinite}
+  .track.rev{animation-direction:reverse}
+  .track span{font:900 52px "Anybody";font-variation-settings:"wdth" 120;text-transform:uppercase;letter-spacing:-.01em;padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
+  .track i{display:inline-block;width:22px;height:22px;background:currentColor;transform:rotate(45deg)}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  .hero-foot{position:absolute;left:40px;right:40px;bottom:30px;display:grid;grid-template-columns:1fr auto;align-items:end;z-index:4}
+  .sub{font:500 24px/1.25 "Anybody";font-variation-settings:"wdth" 80;max-width:560px;color:var(--lime)}
+  .ctas{display:flex;gap:10px}
+  .sticker{position:absolute;right:500px;top:650px;z-index:4;width:150px;height:150px;border-radius:50%;background:var(--ink);border:2px solid var(--lime);display:grid;place-items:center;animation:spin 14s linear infinite}
+  .sticker svg{position:absolute;inset:0}
+  .sticker b{font:900 34px "Anybody";font-variation-settings:"wdth" 150}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* RIBBONS */
+  .ribbons{position:relative;height:260px;overflow:hidden;border-top:2px solid var(--lime)}
+  .rib{position:absolute;left:-80px;right:-80px;height:96px;display:flex;align-items:center;overflow:hidden}
+  .rib.one{top:30px;transform:rotate(2.5deg);background:var(--lime);color:var(--ink);z-index:2}
+  .rib.two{top:120px;transform:rotate(-2deg);border-top:2px solid var(--lime);border-bottom:2px solid var(--lime);background:var(--ink)}
+  .rib.two .track span{color:transparent;-webkit-text-stroke:2px var(--lime);font-size:64px}
+  .rib .track span{font-size:64px}
+  .proofcap{position:absolute;left:40px;bottom:14px}
+
+  /* BOARD */
+  .board{padding:80px 40px 40px;border-top:2px solid var(--lime)}
+  .board-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}
+  .board-head h2{font-size:150px;font-weight:900;font-variation-settings:"wdth" 120;letter-spacing:-.04em}
+  .task{display:grid;grid-template-columns:70px 1fr 300px;align-items:center;border-top:2px solid var(--lime);height:96px}
+  .task:last-child{border-bottom:2px solid var(--lime)}
+  .task .n{font:700 14px "JetBrains Mono"}
+  .task .t{font-size:64px;font-weight:800;font-variation-settings:"wdth" 70;line-height:1;text-transform:uppercase;letter-spacing:-.01em}
+  .task .s{justify-self:end;font:900 26px "Anybody";font-variation-settings:"wdth" 130;text-transform:uppercase;padding:10px 16px;border:2px solid var(--lime)}
+  .task .s.hot{background:var(--lime);color:var(--ink)}
+  .task:nth-child(odd) .t{font-style:italic}
+
+  /* FEATURES */
+  .feat{display:grid;grid-template-columns:1fr 380px;align-items:center;border-top:2px solid var(--lime);padding:20px 40px;overflow:hidden}
+  .feat h3{font-size:250px;font-weight:900;line-height:.82;letter-spacing:-.03em;text-transform:uppercase}
+  .feat p{font:500 24px/1.25 "Anybody";font-variation-settings:"wdth" 80}
+  .feat .k{display:block;margin-bottom:14px}
+  .f1 h3{font-variation-settings:"wdth" 150}
+  .f2 h3{animation:breathe2 2.6s cubic-bezier(.7,0,.3,1) infinite alternate}
+  .f3 h3{font-variation-settings:"wdth" 50;font-style:italic}
+  @keyframes breathe2{from{font-variation-settings:"wdth" 50}to{font-variation-settings:"wdth" 110}}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--lime);color:var(--ink)}
+  .stat{padding:36px 30px 30px;border-right:2px solid var(--ink)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-size:140px;font-weight:900;font-variation-settings:"wdth" 60;line-height:.85;letter-spacing:-.03em}
+
+  /* CTA */
+  .cta{position:relative;padding:60px 0 40px;overflow:hidden}
+  .cta .K{font-weight:900;padding-left:30px}
+  .cta .r1{font-size:190px;font-variation-settings:"wdth" 118;letter-spacing:-.04em}
+  .cta .r2{font-size:200px;font-variation-settings:"wdth" 50;margin-left:-40px;margin-top:8px;margin-bottom:8px}
+  .cta .r3{font-size:250px;font-variation-settings:"wdth" 112;letter-spacing:-.05em;font-style:italic}
+  .cta-row{display:flex;justify-content:space-between;align-items:center;padding:30px 40px 0}
+  footer{border-top:2px solid var(--lime);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 2h26v8H11v4h13v7H11v7H2z" fill="#d7ff2e" transform="skewX(-10) translate(3 0)"/></svg>
+    Flowly
+  </div>
+  <ul class="mono"><li>Features</li><li>Pricing</li><li>Integrations</li><li>Blog</li></ul>
+  <a class="btn solid" href="#">Try Flowly</a>
+</nav>
+
+<section class="hero">
+  <div class="line l1 K"><span class="w a fill">Plan&nbsp;</span><span class="w b out">less.</span></div>
+  <div class="band"><div class="track"><span>Ship more <i></i> Plan less <i></i> Ship more <i></i> Plan less <i></i> Ship more <i></i> Plan less <i></i></span><span>Ship more <i></i> Plan less <i></i> Ship more <i></i> Plan less <i></i> Ship more <i></i> Plan less <i></i></span></div></div>
+  <div class="line l2 K"><span class="w c out">Ship&nbsp;</span><span class="w d fill">more.</span></div>
+  <div class="sticker">
+    <svg viewBox="0 0 150 150"><defs><path id="cp" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs><text font-family="JetBrains Mono" font-size="11" font-weight="700" letter-spacing="3.2" fill="#d7ff2e"><textPath href="#cp">START FREE / NO CARD / START FREE / NO CARD /</textPath></text></svg>
+    <b>GO</b>
+  </div>
+  <div class="hero-foot">
+    <p class="sub">Flowly turns your team's scattered tasks, docs and chats into one plan that updates itself.</p>
+    <div class="ctas"><a class="btn solid" href="#">Start free</a><a class="btn" href="#">See how it works</a></div>
+  </div>
+</section>
+
+<section class="ribbons">
+  <div class="rib one"><div class="track"><span>Used by 10,000 teams <i></i> Acmecorp <i></i> Globex <i></i> Nimbus <i></i> Vertexa <i></i> Quantia <i></i></span><span>Used by 10,000 teams <i></i> Acmecorp <i></i> Globex <i></i> Nimbus <i></i> Vertexa <i></i> Quantia <i></i></span></div></div>
+  <div class="rib two"><div class="track rev"><span>Acmecorp <i></i> Globex <i></i> Nimbus <i></i> Vertexa <i></i> Quantia <i></i> Acmecorp <i></i> Globex <i></i></span><span>Acmecorp <i></i> Globex <i></i> Nimbus <i></i> Vertexa <i></i> Quantia <i></i> Acmecorp <i></i> Globex <i></i></span></div></div>
+</section>
+
+<section class="board">
+  <div class="board-head"><h2 class="K">This week</h2><span class="mono" style="white-space:nowrap;padding-bottom:14px">Live plan / updated just now</span></div>
+  <div class="task"><span class="n">01</span><span class="t">Launch v2 pricing page</span><span class="s hot">Due Fri</span></div>
+  <div class="task"><span class="n">02</span><span class="t">Fix onboarding email</span><span class="s">Maya</span></div>
+  <div class="task"><span class="n">03</span><span class="t">Q4 roadmap review</span><span class="s">In progress</span></div>
+  <div class="task"><span class="n">04</span><span class="t">Migrate billing to Stripe</span><span class="s">Dev</span></div>
+  <div class="task"><span class="n">05</span><span class="t">Hire 2 designers</span><span class="s">Hiring</span></div>
+</section>
+
+<section style="margin-top:60px">
+  <div class="feat f1"><h3 class="fill">Fast</h3><p><span class="mono k">01 / Speed</span>Every screen loads in under 100 ms, even with 50,000 tasks.</p></div>
+  <div class="feat f2"><h3 class="out">Private</h3><p><span class="mono k">02 / Security</span>Encrypted end to end. SOC 2 Type II.</p></div>
+  <div class="feat f3"><h3 class="fill">Smart</h3><p><span class="mono k">03 / Foresight</span>Flowly reads your week and tells you what's late before it is.</p></div>
+</section>
+
+<section class="stats">
+  <div class="stat"><b>10x</b><span class="mono">Faster planning</span></div>
+  <div class="stat"><b>99.9%</b><span class="mono">Uptime</span></div>
+  <div class="stat"><b>50K+</b><span class="mono">People</span></div>
+  <div class="stat"><b>24/7</b><span class="mono">Support</span></div>
+</section>
+
+<section class="cta">
+  <div class="K r1">Your next</div>
+  <div class="K r2 out">sprint starts</div>
+  <div class="K r3">Monday.</div>
+  <div class="cta-row"><a class="btn solid" href="#" style="height:60px;font-size:22px;padding:0 34px">Start free</a><span class="mono">No card / cancel anytime</span></div>
+</section>
+
+<footer class="mono"><span>&copy; 2026 Flowly</span><span>Plan less. Ship more.</span></footer>
+<script>
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){document.documentElement.setAttribute("data-h",document.documentElement.scrollHeight)});
+</script>
+<script>
+  // ---- Intro: title sequence. Content is visible by default; the intro only hides via fill:'both'.
+  window.playIntro = function(){
+    const $ = s => document.querySelector(s);
+    const A = (el, kf, o) => el.animate(kf, Object.assign({ fill: 'both' }, o));
+    const SLAM = 'cubic-bezier(.12,.9,.25,1)', BACK = 'cubic-bezier(.45,0,.4,1)';
+    // heavy fly-in: off-screen -> overshoot -> recoil -> settle, while the type morphs
+    function fly(el, from, over, recoil, delay, dur){
+      A(el, [
+        { transform: from, easing: SLAM },
+        { transform: over, offset: .55, easing: BACK },
+        { transform: recoil, offset: .8, easing: BACK },
+        { transform: 'none' }
+      ], { duration: dur, delay });
+    }
+    // PLAN from the left: skinny-thin to wide-black
+    fly($('.w.a'), 'translateX(-1250px) skewX(28deg)', 'translateX(70px) skewX(-10deg)', 'translateX(-18px) skewX(3deg)', 0, 950);
+    A($('.w.a'), [{ fontVariationSettings: '"wdth" 50', fontWeight: 100 }, { fontVariationSettings: '"wdth" 150', fontWeight: 900, offset: .55 }, { fontVariationSettings: '"wdth" 112', fontWeight: 900 }],
+      { duration: 950, delay: 0, easing: 'cubic-bezier(.3,0,.2,1)' });
+    // LESS from the right (its width already breathes, so it morphs weight)
+    fly($('.w.b'), 'translateX(1700px) skewX(-28deg)', 'translateX(-60px) skewX(10deg)', 'translateX(14px) skewX(-3deg)', 230, 900);
+    A($('.w.b'), [{ fontWeight: 100 }, { fontWeight: 900, offset: .6 }, { fontWeight: 900 }], { duration: 900, delay: 230, easing: 'ease-out' });
+    // SHIP from the bottom, stretched by its own speed
+    fly($('.w.c'), 'translateY(760px) scaleY(1.9)', 'translateY(-46px) scaleY(.88)', 'translateY(10px) scaleY(1.03)', 430, 900);
+    A($('.w.c'), [{ fontWeight: 100 }, { fontWeight: 900, offset: .6 }, { fontWeight: 900 }], { duration: 900, delay: 430, easing: 'ease-out' });
+    // MORE from the right: ultra-wide hairline to its italic black
+    fly($('.w.d'), 'translateX(1800px) skewX(-30deg)', 'translateX(-80px) skewX(8deg)', 'translateX(20px) skewX(-2deg)', 620, 950);
+    A($('.w.d'), [{ fontVariationSettings: '"wdth" 150', fontWeight: 100 }, { fontVariationSettings: '"wdth" 50', fontWeight: 900, offset: .55 }, { fontVariationSettings: '"wdth" 108', fontWeight: 900 }],
+      { duration: 950, delay: 620, easing: 'cubic-bezier(.3,0,.2,1)' });
+    // the tilted ribbon whips in, spinning down to its angle (its marquee keeps running inside)
+    A($('.band'), [
+      { transform: 'translateX(-2200px) rotate(-38deg)', easing: SLAM },
+      { transform: 'translateX(60px) rotate(3deg)', offset: .6, easing: BACK },
+      { transform: 'translateX(-12px) rotate(-6deg)', offset: .82, easing: BACK },
+      { transform: 'rotate(-4deg)' }
+    ], { duration: 820, delay: 880 });
+    // nav slams down from above
+    A($('nav'), [
+      { transform: 'translateY(-90px)', easing: SLAM },
+      { transform: 'translateY(8px)', offset: .6, easing: BACK },
+      { transform: 'none' }
+    ], { duration: 600, delay: 1250 });
+    // GO sticker stamps in (individual scale/rotate so its spin keeps going)
+    A($('.sticker'), [
+      { scale: '0', rotate: '-200deg', easing: SLAM },
+      { scale: '1.22', rotate: '12deg', offset: .6, easing: BACK },
+      { scale: '1', rotate: '0deg' }
+    ], { duration: 650, delay: 1500 });
+    // sub line: wide to its condensed cut, rising into place
+    A($('.sub'), [
+      { translate: '0 90px', opacity: 0, fontVariationSettings: '"wdth" 150', easing: SLAM },
+      { translate: '0 -6px', opacity: 1, fontVariationSettings: '"wdth" 72', offset: .7 },
+      { translate: '0 0', opacity: 1, fontVariationSettings: '"wdth" 80' }
+    ], { duration: 700, delay: 1520 });
+    document.querySelectorAll('.hero .ctas .btn').forEach((b, i) => A(b, [
+      { translate: '0 110px', easing: SLAM },
+      { translate: '0 -10px', offset: .65, easing: BACK },
+      { translate: '0 0' }
+    ], { duration: 620, delay: 1680 + i * 110 }));
+  };
+  if (!window.__RECORDING__ && !location.search.includes('nointro')) window.playIntro();
+</script>
+</body>
+</html>

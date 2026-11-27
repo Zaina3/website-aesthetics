@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowly. Plan less. Ship more.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Syncopate:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F1E3C6; --cream2:#E8D6B2; --brown:#3A2214; --brown2:#5A3622; --orange:#D9541E; --rust:#A93A1A;
+    --mustard:#E4A72E; --teal:#2C7A73; --amber:#FFB22E; --ink:#2A180D;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:"Space Mono",monospace;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .13 0 0 0 0 .08 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .wrap{width:1320px;margin:0 auto;position:relative}
+  .disp{font-family:"Michroma",sans-serif}
+  .lab{font-family:"Syncopate",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.18em}
+
+  /* NAV */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:30px 0 22px;border-bottom:2px solid var(--brown);position:relative;z-index:5}
+  .logo{display:flex;align-items:center;gap:14px;font-family:"Michroma";font-size:24px;letter-spacing:.06em;color:var(--brown)}
+  .links{display:flex;gap:44px}
+  .links a{font-family:"Syncopate";font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--brown);text-decoration:none}
+  .btn{display:inline-flex;align-items:center;gap:12px;font-family:"Syncopate";font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;
+    color:var(--cream);background:var(--brown);border-radius:999px;padding:15px 26px}
+  .btn.o{background:var(--orange);color:#FFF4E0;box-shadow:0 4px 0 var(--rust)}
+  .btn.ghost{background:transparent;color:var(--brown);border:2px solid var(--brown)}
+  .btn.big{font-size:15px;padding:20px 34px}
+  .meta-row{display:flex;justify-content:space-between;padding:10px 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brown2);position:relative;z-index:5}
+
+  /* HERO */
+  .hero{position:relative;height:740px}
+  .sky{position:absolute;left:50%;top:-140px;transform:translateX(-50%);width:1440px;height:900px;z-index:0;pointer-events:none}
+  .bands{position:absolute;left:50%;transform:translateX(-50%);width:1440px;bottom:58px;z-index:1}
+  .bands i{display:block;height:20px;margin-bottom:8px}
+  .bands i:nth-child(1){background:var(--mustard)}.bands i:nth-child(2){background:var(--orange)}.bands i:nth-child(3){background:var(--rust)}.bands i:nth-child(4){background:var(--brown)}
+  .copy{position:relative;z-index:3;width:700px;padding-top:58px}
+  .kicker{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--rust)}
+  .kicker:before{content:"";width:46px;height:2px;background:var(--rust)}
+  h1{font-family:"Michroma";font-weight:400;font-size:78px;line-height:1.08;letter-spacing:-.01em;color:var(--brown);margin-top:24px;text-transform:uppercase}
+  h1 span{color:var(--orange);display:block}
+  .sub{font-size:18px;line-height:1.6;max-width:500px;margin-top:28px;color:var(--brown2)}
+  .ctas{display:flex;gap:16px;margin-top:34px}
+
+  /* CONSOLE */
+  .console{position:absolute;right:-6px;top:18px;width:610px;z-index:4;
+    background:linear-gradient(160deg,#6E4429 0%,#4A2B19 45%,#33190D 100%);border-radius:44px;padding:24px 24px 20px;
+    box-shadow:inset 0 2px 0 rgba(255,220,170,.35), inset 0 -3px 0 rgba(0,0,0,.35), 0 26px 0 -10px rgba(58,34,20,.25), 0 30px 50px -20px rgba(58,34,20,.6)}
+  .console .plate{display:flex;justify-content:space-between;align-items:center;margin:0 10px 14px;color:#E8C99A;font-size:10px}
+  .console .plate b{font-family:"Michroma";font-weight:400;font-size:13px;letter-spacing:.2em;color:var(--cream)}
+  .led{display:inline-block;width:9px;height:9px;border-radius:50%;background:#FF6A2A;box-shadow:0 0 8px #FF6A2A;margin-right:7px;vertical-align:middle}
+  .bezel{background:#1B100A;border-radius:34px;padding:16px;box-shadow:inset 0 0 0 3px #120A05, inset 0 6px 14px rgba(0,0,0,.8)}
+  .screen{position:relative;border-radius:30px/36px;overflow:hidden;padding:22px 26px 20px;
+    background:radial-gradient(ellipse at 50% 40%, #3A1F07 0%, #1E0F04 70%, #110802 100%);
+    font-family:"VT323",monospace;color:var(--amber);text-shadow:0 0 6px rgba(255,170,40,.65)}
+  .screen:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px);pointer-events:none}
+  .screen:before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 60px rgba(0,0,0,.85);pointer-events:none;z-index:2}
+  .scr-h{display:flex;justify-content:space-between;font-size:22px;letter-spacing:.04em;border-bottom:1px dashed rgba(255,178,46,.55);padding-bottom:8px;margin-bottom:10px}
+  .row{display:grid;grid-template-columns:22px 1fr auto;gap:8px;font-size:25px;line-height:1.38;letter-spacing:.02em}
+  .row .st{opacity:.95}
+  .row.dim{opacity:.55}
+  .row .bar{display:inline-block;letter-spacing:-.05em}
+  .scr-f{margin-top:10px;border-top:1px dashed rgba(255,178,46,.55);padding-top:8px;font-size:21px;display:flex;justify-content:space-between}
+  .cursor{display:inline-block;width:11px;height:20px;background:var(--amber);vertical-align:-3px;margin-left:4px}
+  .controls{display:flex;align-items:center;justify-content:space-between;margin:18px 8px 0}
+  .dial{width:74px;height:74px;position:relative}
+  .dial .lbl{position:absolute;bottom:-20px;width:100%;text-align:center;font-size:9px;color:#E8C99A;letter-spacing:.18em;font-family:"Syncopate";font-weight:700}
+  .toggles{display:flex;gap:16px}
+  .tg{width:28px;height:52px;border-radius:14px;background:#1B100A;box-shadow:inset 0 2px 4px rgba(0,0,0,.8);position:relative}
+  .tg:after{content:"";position:absolute;left:4px;width:20px;height:22px;border-radius:10px;background:linear-gradient(#F4E4C4,#C9AE84);top:4px;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+  .tg.dn:after{top:26px}
+  .grill{display:grid;grid-template-columns:repeat(6,6px);gap:6px}
+  .grill i{width:6px;height:6px;border-radius:50%;background:#1B100A;box-shadow:inset 0 1px 1px rgba(0,0,0,.8)}
+  .badge{position:absolute;left:-112px;top:430px;z-index:6;width:140px;height:140px;border-radius:50%;background:var(--teal);color:var(--cream);
+    display:grid;place-items:center;text-align:center;box-shadow:0 0 0 6px var(--cream), 0 0 0 8px var(--teal)}
+  .badge b{font-family:"Michroma";font-weight:400;font-size:22px;display:block;line-height:1.1}
+  .badge span{font-family:"Syncopate";font-weight:700;font-size:9px;letter-spacing:.2em;line-height:1.5;display:block;margin-top:6px}
+
+  /* PROOF */
+  .proof{display:flex;align-items:center;justify-content:space-between;padding:30px 0 34px;border-bottom:2px solid var(--brown)}
+  .proof .l{font-size:12px;color:var(--brown2)}
+  .logos{display:flex;gap:64px;align-items:center;color:var(--brown)}
+  .logos span{font-size:22px}
+  .w1{font-family:"Michroma";letter-spacing:.1em}.w2{font-family:"Syncopate";font-weight:700;letter-spacing:.3em}.w3{font-family:"Space Mono";font-style:italic;font-weight:700}
+  .w4{font-family:"Michroma";letter-spacing:-.02em}.w5{font-family:"Syncopate";font-weight:400;letter-spacing:.24em}
+
+  /* FEATURES */
+  .sec{padding:110px 0 0}
+  .sec-h{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:60px}
+  h2{font-family:"Michroma";font-weight:400;font-size:46px;line-height:1.15;text-transform:uppercase;color:var(--brown)}
+  .sec-h p{font-size:16px;line-height:1.7;color:var(--brown2);max-width:470px;justify-self:end}
+  .feats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-top:2px solid var(--brown);border-bottom:2px solid var(--brown)}
+  .feat{padding:40px 40px 46px;border-right:2px solid var(--brown);position:relative}
+  .feat:last-child{border-right:0}
+  .feat .n{font-size:12px;color:var(--rust)}
+  .feat svg{display:block;margin:26px 0 30px}
+  .feat h3{font-family:"Michroma";font-weight:400;font-size:30px;text-transform:uppercase;letter-spacing:.04em;color:var(--brown)}
+  .feat p{font-size:16px;line-height:1.65;margin-top:14px;color:var(--brown2);max-width:330px}
+
+  /* STATS */
+  .stats{margin-top:110px;position:relative}
+  .stats .bands2 i{display:block;height:14px;margin-bottom:6px}
+  .bands2 i:nth-child(1){background:var(--teal)}.bands2 i:nth-child(2){background:var(--mustard)}.bands2 i:nth-child(3){background:var(--orange)}
+  .stat-panel{background:var(--brown);color:var(--cream);border-radius:0 0 40px 40px;display:grid;grid-template-columns:repeat(4,1fr);padding:54px 20px 56px}
+  .stat{padding:0 30px;border-right:1px solid rgba(241,227,198,.25)}
+  .stat:last-child{border-right:0}
+  .stat b{font-family:"Michroma";font-weight:400;font-size:58px;color:var(--mustard);display:block;line-height:1}
+  .stat span{display:block;margin-top:16px;font-size:12px;color:#E8C99A}
+
+  /* CTA */
+  .cta{position:relative;margin-top:120px;height:620px;overflow:hidden;border-bottom:2px solid var(--brown)}
+  .cta svg.sun{position:absolute;left:50%;bottom:0;transform:translateX(-50%)}
+  .cta .in{position:relative;z-index:2;text-align:center;padding-top:40px}
+  .cta h2{font-size:56px;max-width:900px;margin:18px auto 0}
+  .cta .btn{margin-top:34px}
+  footer{display:flex;justify-content:space-between;align-items:center;padding:30px 0 40px;font-size:12px;color:var(--brown2)}
+  footer .logo{font-size:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo">
+      <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="13" fill="#D9541E"/><path d="M10 23h26" stroke="#F1E3C6" stroke-width="3"/><path d="M12 29h22" stroke="#F1E3C6" stroke-width="2.4"/><ellipse cx="23" cy="23" rx="22" ry="7" fill="none" stroke="#3A2214" stroke-width="2.2" transform="rotate(-18 23 23)"/></svg>
+      FLOWLY
+    </div>
+    <div class="links"><a href="#">Features</a><a href="#">Pricing</a><a href="#">Integrations</a><a href="#">Blog</a></div>
+    <a class="btn" href="#">Try Flowly</a>
+  </nav>
+  <div class="meta-row"><span>Mission No. 74 / Planning division</span><span>Est. 2026</span><span>Lat 37.77 N &middot; Long 122.41 W</span></div>
+
+  <section class="hero">
+    <svg class="sky" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4A72E"/><stop offset=".55" stop-color="#D9541E"/><stop offset="1" stop-color="#A93A1A"/></linearGradient>
+        <mask id="cut"><rect width="1440" height="720" fill="#fff"/>
+          <rect x="0" y="470" width="1440" height="6" fill="#000"/><rect x="0" y="508" width="1440" height="9" fill="#000"/><rect x="0" y="548" width="1440" height="13" fill="#000"/><rect x="0" y="590" width="1440" height="18" fill="#000"/><rect x="0" y="634" width="1440" height="24" fill="#000"/>
+        </mask>
+      </defs>
+      <!-- orbits -->
+      <g fill="none" stroke="#3A2214" stroke-width="1.6" opacity=".55">
+        <ellipse class="orb1" pathLength="1" cx="1120" cy="420" rx="380" ry="130" transform="rotate(-14 1120 420)"/>
+        <ellipse class="orb2" cx="1150" cy="430" rx="450" ry="190" transform="rotate(-14 1150 430)" stroke-dasharray="3 9"/>
+      </g>
+      <g mask="url(#cut)"><circle class="sun" cx="1090" cy="420" r="300" fill="url(#sunG)"/></g>
+      
+      <!-- rocket -->
+      <g class="rkt"><g transform="translate(560 185) rotate(38) scale(.85)">
+        <path d="M0 -58 C16 -40 18 -8 14 22 L-14 22 C-18 -8 -16 -40 0 -58Z" fill="#F1E3C6" stroke="#3A2214" stroke-width="3"/>
+        <circle cy="-16" r="7" fill="#2C7A73" stroke="#3A2214" stroke-width="3"/>
+        <path d="M-14 6 L-28 30 L-14 26Z M14 6 L28 30 L14 26Z" fill="#D9541E" stroke="#3A2214" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M-8 24 L0 58 L8 24Z" fill="#E4A72E"/><path d="M-4 24 L0 44 L4 24Z" fill="#D9541E"/>
+      </g></g>
+      <!-- stars -->
+      <g class="stars" fill="#3A2214">
+        <path d="M1400 640l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/>
+        <path d="M820 330l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/><circle cx="1400" cy="300" r="2.5"/><circle cx="660" cy="300" r="2"/>
+      </g>
+    </svg>
+    <div class="bands"><i></i><i></i><i></i><i></i></div>
+
+    <div class="copy">
+      <div class="kicker lab">Flight plan for teams</div>
+      <h1>Plan less.<span>Ship more.</span></h1>
+      <p class="sub">Flowly turns your team's scattered tasks, docs and chats into one plan that updates itself.</p>
+      <div class="ctas"><a class="btn o big" href="#">Start free</a><a class="btn ghost big" href="#">See how it works</a></div>
+    </div>
+
+    <div class="console">
+      <div class="badge"><div><b>10,000</b><span>teams<br>in orbit</span></div></div>
+      <div class="plate lab"><span><span class="led"></span>Power</span><b>FLOWLY FL-74 &middot; SPRINT 14</b><span style="width:110px"></span></div>
+      <div class="bezel">
+        <div class="screen">
+          <div class="scr-h"><span>MISSION CONTROL // THIS WEEK</span><span>T-3 DAYS</span></div>
+          <div class="row"><span>&gt;</span><span>LAUNCH V2 PRICING PAGE</span><span class="st">DUE FRI</span></div>
+          <div class="row"><span>&gt;</span><span>FIX ONBOARDING EMAIL</span><span class="st">MAYA</span></div>
+          <div class="row"><span>&gt;</span><span>Q4 ROADMAP REVIEW</span><span class="st">IN PROGRESS</span></div>
+          <div class="row"><span>&gt;</span><span>MIGRATE BILLING TO STRIPE</span><span class="st">DEV</span></div>
+          <div class="row"><span>&gt;</span><span>HIRE 2 DESIGNERS</span><span class="st">HIRING</span></div>
+          <div class="row dim"><span>&#10003;</span><span>SHIP DARK MODE</span><span class="st">DONE</span></div>
+          <div class="scr-f"><span>ON COURSE <span class="bar">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9617;&#9617;&#9617;</span> 72%</span><span>READY<span class="cursor"></span></span></div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="dial"><svg width="74" height="74" viewBox="0 0 74 74"><g stroke="#E8C99A" stroke-width="2"><path d="M37 2v6M37 66v6M2 37h6M66 37h6M12 12l4 4M58 58l4 4M12 62l4-4M58 16l4-4"/></g><circle cx="37" cy="37" r="24" fill="#E4A72E"/><circle cx="37" cy="37" r="24" fill="none" stroke="#2A180D" stroke-width="2"/><circle cx="37" cy="37" r="16" fill="#D99A25"/><path d="M37 37 L52 22" stroke="#2A180D" stroke-width="4" stroke-linecap="round"/></svg><div class="lbl">Focus</div></div>
+        <div class="dial"><svg width="74" height="74" viewBox="0 0 74 74"><g stroke="#E8C99A" stroke-width="2"><path d="M37 2v6M37 66v6M2 37h6M66 37h6M12 12l4 4M58 58l4 4M12 62l4-4M58 16l4-4"/></g><circle cx="37" cy="37" r="24" fill="#2C7A73"/><circle cx="37" cy="37" r="24" fill="none" stroke="#2A180D" stroke-width="2"/><circle cx="37" cy="37" r="16" fill="#256B65"/><path d="M37 37 L22 48" stroke="#F1E3C6" stroke-width="4" stroke-linecap="round"/></svg><div class="lbl">Pace</div></div>
+        <div class="toggles"><div class="tg"></div><div class="tg dn"></div><div class="tg"></div><div class="tg"></div></div>
+        <div class="grill"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="dial"><svg width="74" height="74" viewBox="0 0 74 74"><g stroke="#E8C99A" stroke-width="2"><path d="M37 2v6M37 66v6M2 37h6M66 37h6M12 12l4 4M58 58l4 4M12 62l4-4M58 16l4-4"/></g><circle cx="37" cy="37" r="24" fill="#D9541E"/><circle cx="37" cy="37" r="24" fill="none" stroke="#2A180D" stroke-width="2"/><circle cx="37" cy="37" r="16" fill="#C44A18"/><path d="M37 37 L37 16" stroke="#F1E3C6" stroke-width="4" stroke-linecap="round"/></svg><div class="lbl">Thrust</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="proof">
+    <span class="l lab">Used by 10,000 teams</span>
+    <div class="logos"><span class="w1">ACMECORP</span><span class="w2">GLOBEX</span><span class="w3">nimbus</span><span class="w4">VERTEXA</span><span class="w5">QUANTIA</span></div>
+  </div>
+
+  <section class="sec">
+    <div class="sec-h">
+      <h2>Built like<br>flight hardware.</h2>
+      <p>Three systems keep every plan on course. No rewiring, no status meetings, no guessing who's waiting on whom.</p>
+    </div>
+    <div class="feats">
+      <div class="feat"><span class="n lab">System 01</span>
+        <svg width="120" height="84" viewBox="0 0 120 84"><circle cx="78" cy="42" r="34" fill="#E4A72E"/><path d="M4 26h52M14 42h40M4 58h52" stroke="#3A2214" stroke-width="5" stroke-linecap="round"/><path d="M70 22l-8 22h12l-6 20 18-26H74l6-16z" fill="#3A2214"/></svg>
+        <h3>Fast</h3><p>Every screen loads in under 100 ms, even with 50,000 tasks.</p></div>
+      <div class="feat"><span class="n lab">System 02</span>
+        <svg width="120" height="84" viewBox="0 0 120 84"><circle cx="60" cy="42" r="38" fill="#2C7A73"/><circle cx="60" cy="42" r="38" fill="none" stroke="#3A2214" stroke-width="2" stroke-dasharray="4 6" transform="scale(1.1) translate(-5.5 -3.8)"/><rect x="44" y="40" width="32" height="24" rx="5" fill="#F1E3C6"/><path d="M50 40v-7a10 10 0 0 1 20 0v7" fill="none" stroke="#F1E3C6" stroke-width="5"/><circle cx="60" cy="52" r="4" fill="#3A2214"/></svg>
+        <h3>Private</h3><p>Encrypted end to end. SOC 2 Type II.</p></div>
+      <div class="feat"><span class="n lab">System 03</span>
+        <svg width="120" height="84" viewBox="0 0 120 84"><path d="M10 80a50 50 0 0 1 100 0z" fill="#D9541E"/><path d="M26 80a34 34 0 0 1 68 0" fill="none" stroke="#F1E3C6" stroke-width="3"/><path d="M42 80a18 18 0 0 1 36 0" fill="none" stroke="#F1E3C6" stroke-width="3"/><path d="M60 80L88 40" stroke="#3A2214" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="40" r="6" fill="#3A2214"/></svg>
+        <h3>Smart</h3><p>Flowly reads your week and tells you what's late before it is.</p></div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="bands2"><i></i><i></i><i></i></div>
+    <div class="stat-panel">
+      <div class="stat"><b>10x</b><span class="lab">Faster planning</span></div>
+      <div class="stat"><b>99.9<small style="font-family:Syncopate;font-weight:700;font-size:44px">%</small></b><span class="lab">Uptime</span></div>
+      <div class="stat"><b>50K+</b><span class="lab">People</span></div>
+      <div class="stat"><b>24/7</b><span class="lab">Support</span></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <svg class="sun" width="1100" height="330" viewBox="0 0 1100 330" aria-hidden="true">
+      <defs><linearGradient id="sg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4A72E"/><stop offset=".6" stop-color="#D9541E"/><stop offset="1" stop-color="#A93A1A"/></linearGradient>
+      <mask id="cut2"><rect width="1100" height="330" fill="#fff"/><rect y="150" width="1100" height="6" fill="#000"/><rect y="190" width="1100" height="10" fill="#000"/><rect y="232" width="1100" height="15" fill="#000"/><rect y="278" width="1100" height="20" fill="#000"/></mask></defs>
+      <circle cx="550" cy="370" r="300" fill="url(#sg2)" mask="url(#cut2)"/>
+      <path d="M40 330a510 510 0 0 1 1020 0" fill="none" stroke="#3A2214" stroke-width="1.6" stroke-dasharray="3 9" opacity=".6"/>
+    </svg>
+    <div class="in">
+      <div class="lab" style="font-size:12px;color:var(--rust)">Countdown begins</div>
+      <h2>Your next sprint starts Monday.</h2>
+      <a class="btn o big" href="#">Start free</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo"><svg width="34" height="34" viewBox="0 0 46 46"><circle cx="23" cy="23" r="13" fill="#D9541E"/><path d="M10 23h26" stroke="#F1E3C6" stroke-width="3"/><path d="M12 29h22" stroke="#F1E3C6" stroke-width="2.4"/><ellipse cx="23" cy="23" rx="22" ry="7" fill="none" stroke="#3A2214" stroke-width="2.2" transform="rotate(-18 23 23)"/></svg>FLOWLY</div>
+    <span class="lab">&copy; 2026 Flowly</span>
+  </footer>
+</div>
+<script>
+  window.playIntro = function () {
+    const $ = s => [...document.querySelectorAll(s)];
+    const A = (el, kf, delay, dur, easing = 'linear') => {
+      if (!el) return;
+      // hard on/off flicker: step between keyframes, not across the whole effect
+      if (easing === 'steps(1,end)') { kf = kf.map(k => ({ easing, ...k })); easing = 'linear'; }
+      el.animate(kf, { duration: dur, delay, easing, fill: 'both' });
+    };
+    const OUT = 'cubic-bezier(.2,.75,.25,1)';
+    // 1. sunset stripes wipe in from the left, one after another
+    $('.bands i').forEach((el, i) => A(el, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], i * 110, 520, 'cubic-bezier(.6,0,.25,1)'));
+    // 2. the planet rises through its own stripe mask, orbits draw themselves
+    A($('.sun')[0], [{ transform: 'translateY(330px)' }, { transform: 'translateY(0)' }], 120, 1150, OUT);
+    A($('.orb1')[0], [{ strokeDasharray: '0 1', strokeDashoffset: 0 }, { strokeDasharray: '1 0', strokeDashoffset: 0 }], 420, 1100, 'cubic-bezier(.45,0,.2,1)');
+    A($('.orb2')[0], [{ strokeDashoffset: 120, opacity: 0 }, { opacity: 0, offset: .2 }, { opacity: 1, offset: .26 }, { opacity: .2, offset: .32 }, { opacity: 1, offset: .4 }, { strokeDashoffset: 0, opacity: 1 }], 600, 1300, 'linear');
+    $('.stars > *').forEach((el, i) => A(el, [{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: .1, offset: .45 }, { opacity: 1 }], 900 + i * 140, 380, 'steps(6,end)'));
+    // 3. console arrives, LED blinks, CRT powers on: dot -> bright line -> full raster
+    A($('.console')[0], [{ transform: 'translateY(40px)' }, { transform: 'none' }], 0, 420, OUT);
+    A($('.led')[0], [{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 0, offset: .4 }, { opacity: 1, offset: .6 }, { opacity: 1 }], 250, 400, 'steps(1,end)');
+    A($('.screen')[0], [
+      { offset: 0, opacity: 0, transform: 'scale(.01,.008)', filter: 'brightness(9)' },
+      { offset: .08, opacity: 1, transform: 'scale(.01,.008)', filter: 'brightness(9)', easing: 'cubic-bezier(.3,0,.2,1)' },
+      { offset: .3, opacity: 1, transform: 'scale(1,.008)', filter: 'brightness(9)' },
+      { offset: .45, opacity: 1, transform: 'scale(1,.012)', filter: 'brightness(7)', easing: 'cubic-bezier(.5,0,.2,1)' },
+      { offset: .72, opacity: 1, transform: 'scale(1,1.03)', filter: 'brightness(2.2)', easing: 'ease-out' },
+      { offset: .86, opacity: 1, transform: 'scale(1,.99)', filter: 'brightness(1.4)' },
+      { offset: 1, opacity: 1, transform: 'none', filter: 'brightness(1)' }
+    ], 380, 900);
+    // amber lines appear one by one with a flicker
+    $('.screen .scr-h, .screen .row, .screen .scr-f').forEach((el, i) => {
+      const o = +getComputedStyle(el).opacity;
+      A(el, [{ opacity: 0, filter: 'brightness(2.4)' }, { opacity: o, offset: .25, filter: 'brightness(2.4)' }, { opacity: o * .15, offset: .4 }, { opacity: o, offset: .55, filter: 'brightness(1.6)' }, { opacity: o * .6, offset: .7 }, { opacity: o, filter: 'brightness(1)' }], 1080 + i * 95, 320, 'steps(1,end)');
+      A(el, [{ transform: 'translateX(-7px)' }, { transform: 'translateX(4px)', offset: .3 }, { transform: 'none' }], 1080 + i * 95, 260, 'steps(3,end)');
+    });
+    A($('.cursor')[0], [{ opacity: 1 }, { opacity: 0, offset: .5 }, { opacity: 1 }], 1900, 280, 'steps(1,end)');
+    // 4. dials sweep to their positions
+    $('.dial svg path:last-of-type').forEach((el, i) => A(el, [
+      { transformOrigin: '37px 37px', transform: 'rotate(-250deg)' },
+      { transformOrigin: '37px 37px', transform: 'rotate(22deg)', offset: .6 },
+      { transformOrigin: '37px 37px', transform: 'rotate(-8deg)', offset: .8 },
+      { transformOrigin: '37px 37px', transform: 'rotate(0deg)' }], 1250 + i * 160, 900, 'cubic-bezier(.3,0,.3,1)'));
+    $('.tg').forEach((el, i) => A(el, [{ filter: 'brightness(1)' }, { filter: 'brightness(2.2)', offset: .5 }, { filter: 'brightness(1)' }], 1700 + i * 70, 200, 'steps(2,end)'));
+    // 5. headline tracks in from wide spacing
+    const h1 = $('.copy h1')[0], ls = getComputedStyle(h1).letterSpacing;
+    const track = (el, d) => A(el, [{ letterSpacing: '.55em', opacity: 0, whiteSpace: 'nowrap' }, { opacity: 1, offset: .25, whiteSpace: 'nowrap' }, { letterSpacing: ls, opacity: 1, whiteSpace: 'nowrap' }], d, 1150, 'cubic-bezier(.16,.8,.2,1)');
+    track(h1, 260); track($('.copy h1 span')[0], 420);
+    A($('.kicker')[0], [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], 150, 500, 'steps(14,end)');
+    A($('.sub')[0], [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], 1150, 650, 'steps(22,end)');
+    $('.ctas .btn').forEach((el, i) => A(el, [{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'scale(1.04)', offset: .6 }, { opacity: 1, transform: 'none' }], 1500 + i * 120, 380, OUT));
+    A($('nav')[0], [{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: .3, offset: .5 }, { opacity: 1 }], 60, 360, 'steps(4,end)');
+    A($('.meta-row')[0], [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], 200, 700, 'steps(20,end)');
+    // 6. the rocket arcs in; the badge rolls into place
+    A($('.rkt')[0], [
+      { transform: 'translate(-520px,420px)', opacity: 0 },
+      { transform: 'translate(-400px,190px)', opacity: 1, offset: .2 },
+      { transform: 'translate(-250px,60px)', offset: .45 },
+      { transform: 'translate(-100px,8px)', offset: .72 },
+      { transform: 'translate(0,0)', opacity: 1 }], 1250, 1150, 'cubic-bezier(.3,.1,.3,1)');
+    A($('.badge')[0], [{ transform: 'translateX(-260px) rotate(-300deg)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'translateX(8px) rotate(6deg)', offset: .8 }, { transform: 'none', opacity: 1 }], 1700, 750, 'cubic-bezier(.25,.6,.3,1)');
+  };
+  if (!window.__RECORDING__ && !location.search.includes('nointro')) window.playIntro();
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Flowly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2F0EA; --ink:#1B1A17; --mute:#8B877E; --soft:#B5B0A5; --line:#DCD8CE; --dot:#E8501A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg)}
+  body{font-family:Geist,"Helvetica Neue",Arial,sans-serif;color:var(--ink);font-size:14px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1,"ss01" 1;width:1440px}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+  .m{color:var(--mute)}
+  .hair{border-top:1px solid var(--line)}
+
+  nav{height:88px;align-items:center;font-size:13px}
+  .logo{grid-column:1/3;display:flex;align-items:center;gap:10px;font-weight:500;font-size:14px;letter-spacing:-.01em}
+  .logo i{width:14px;height:14px;border-radius:50%;border:1.25px solid var(--ink);position:relative}
+  .logo i::after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:var(--ink);left:50%;top:50%;transform:translate(-50%,-50%)}
+  nav ul{grid-column:5/10;display:flex;gap:40px;list-style:none;color:var(--mute)}
+  nav .try{grid-column:11/13;justify-self:end;font-weight:500}
+  nav .try::after{content:" \2192";color:var(--mute)}
+
+  .hero{height:812px;align-items:center;position:relative}
+  .copy{grid-column:1/7;align-self:center;padding-bottom:40px}
+  .eyebrow{font-size:12px;color:var(--mute);display:flex;gap:14px;align-items:center;margin-bottom:40px}
+  .eyebrow b{font-weight:400;color:var(--ink)}
+  h1{font-weight:500;font-size:76px;line-height:1.0;letter-spacing:-.045em}
+  h1 span{display:block;color:var(--soft)}
+  .sub{margin-top:32px;font-size:16px;line-height:1.55;color:#5e5b54;max-width:380px}
+  .ctas{margin-top:44px;display:flex;align-items:center;gap:32px;font-size:14px}
+  .start{background:var(--ink);color:var(--bg);padding:13px 22px;border-radius:999px;font-weight:500}
+  .how{color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:2px}
+
+  .object{grid-column:8/13;justify-self:end;align-self:center;position:relative;padding-bottom:40px}
+  .object svg{display:block;width:440px;height:440px}
+  .object .lab{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:22px;width:440px}
+
+  .proof{position:absolute;left:0;right:0;bottom:0;height:84px;align-items:center;font-size:13px}
+  .proof .a{grid-column:1/4;color:var(--mute)}
+  .proof .w{grid-column:4/13;display:flex;justify-content:space-between;color:#9A968C;font-weight:500;font-size:15px;letter-spacing:-.01em}
+
+  section{padding:150px 0 0}
+  .lbl{grid-column:1/4;font-size:13px}
+  .lbl small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+
+  /* board: plain list */
+  .list{grid-column:4/13}
+  .lh{display:grid;grid-template-columns:28px 1fr 120px 140px 80px;font-size:12px;color:var(--mute);padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .it{display:grid;grid-template-columns:28px 1fr 120px 140px 80px;align-items:center;height:60px;border-bottom:1px solid var(--line);font-size:15px}
+  .it .c{width:12px;height:12px;border-radius:50%;border:1px solid var(--soft)}
+  .it.done .c{background:var(--ink);border-color:var(--ink)}
+  .it.done .t{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--soft)}
+  .it .o,.it .s{color:var(--mute);font-size:13px}
+  .it .d{text-align:right;font-size:13px}
+  .foot{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:18px}
+
+  .feats{grid-column:4/13;display:grid;grid-template-columns:repeat(3,1fr);column-gap:24px}
+  .ft{padding-top:18px;border-top:1px solid var(--line);padding-right:40px}
+  .ft .n{font-size:12px;color:var(--mute)}
+  .ft h3{font-weight:500;font-size:22px;letter-spacing:-.025em;margin:44px 0 10px}
+  .ft p{font-size:14px;color:#6c685f;line-height:1.6}
+
+  .stats{grid-column:4/13;display:grid;grid-template-columns:repeat(4,1fr);column-gap:24px}
+  .st{border-top:1px solid var(--line);padding-top:18px}
+  .st b{display:block;font-weight:400;font-size:44px;letter-spacing:-.045em;line-height:1}
+  .st span{display:block;margin-top:14px;font-size:13px;color:var(--mute)}
+
+  .cta{padding:190px 0 170px}
+  .cta h2{grid-column:4/11;font-weight:500;font-size:48px;letter-spacing:-.04em;line-height:1.05}
+  .cta .row{grid-column:4/13;margin-top:36px;display:flex;align-items:center;gap:28px;font-size:14px}
+
+  footer{height:84px;align-items:center;font-size:12px;color:var(--mute)}
+  footer .a{grid-column:1/4}
+  footer .b{grid-column:4/13;display:flex;gap:40px}
+</style>
+</head>
+<body>
+
+<nav class="wrap">
+  <div class="logo"><i></i>Flowly</div>
+  <ul><li>Features</li><li>Pricing</li><li>Integrations</li><li>Blog</li></ul>
+  <a class="try" href="#">Try Flowly</a>
+</nav>
+
+<header class="hero wrap hair">
+  <div class="copy">
+    <div class="eyebrow"><b>Flowly</b><span>Planning, version 4</span></div>
+    <h1><i class="l1" style="display:block;font-style:normal">Plan less.</i><span>Ship more.</span></h1>
+    <p class="sub">Flowly turns your team's scattered tasks, docs and chats into one plan that updates itself.</p>
+    <div class="ctas">
+      <a class="start" href="#">Start free</a>
+      <a class="how" href="#">See how it works</a>
+    </div>
+  </div>
+
+  <div class="object">
+    <svg viewBox="0 0 440 440" aria-label="This week">
+      <circle cx="220" cy="220" r="200" fill="#ECE9E2"/>
+      <circle cx="220" cy="220" r="200" fill="none" stroke="#DCD8CE"/>
+      <g id="ticks" stroke="#B5B0A5" stroke-width="1"></g>
+      <g id="days" font-family="Geist, Arial" font-size="11" fill="#8B877E" text-anchor="middle"></g>
+      <circle cx="220" cy="220" r="118" fill="none" stroke="#DCD8CE"/>
+      <line id="hand" x1="220" y1="220" x2="220" y2="70" stroke="#1B1A17" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="220" cy="220" r="5" fill="#1B1A17"/>
+      <circle id="acc" r="5" fill="#E8501A"/>
+    </svg>
+    <div class="lab"><span>Week 48</span><span>Pricing page due Friday</span><span>3 open</span></div>
+  </div>
+
+  <div class="proof wrap hair" style="width:1200px;margin:0 auto">
+    <div class="a">Used by 10,000 teams</div>
+    <div class="w"><span>Acmecorp</span><span>Globex</span><span>Nimbus</span><span>Vertexa</span><span>Quantia</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="lbl">This week<small>Updated just now</small></div>
+    <div class="list">
+      <div class="lh"><span></span><span>Task</span><span>Owner</span><span>Status</span><span style="text-align:right">Due</span></div>
+      <div class="it"><i class="c"></i><span class="t">Launch v2 pricing page</span><span class="o">Sam</span><span class="s">Due Fri</span><span class="d">28 Nov</span></div>
+      <div class="it"><i class="c"></i><span class="t">Fix onboarding email</span><span class="o">Maya</span><span class="s">Open</span><span class="d">2 Dec</span></div>
+      <div class="it"><i class="c"></i><span class="t">Q4 roadmap review</span><span class="o">Priya</span><span class="s">In progress</span><span class="d">4 Dec</span></div>
+      <div class="it"><i class="c"></i><span class="t">Migrate billing to Stripe</span><span class="o">Dev</span><span class="s">In progress</span><span class="d">9 Dec</span></div>
+      <div class="it"><i class="c"></i><span class="t">Hire 2 designers</span><span class="o">Jonas</span><span class="s">Hiring</span><span class="d">15 Dec</span></div>
+      <div class="foot"><span>5 tasks</span><span>Collected from chat, docs and tickets</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="lbl">Features<small>Three, on purpose</small></div>
+    <div class="feats">
+      <div class="ft"><span class="n">01</span><h3>Fast</h3><p>Every screen loads in under 100 ms, even with 50,000 tasks.</p></div>
+      <div class="ft"><span class="n">02</span><h3>Private</h3><p>Encrypted end to end. SOC 2 Type II.</p></div>
+      <div class="ft"><span class="n">03</span><h3>Smart</h3><p>Flowly reads your week and tells you what's late before it is.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="lbl">In numbers</div>
+    <div class="stats">
+      <div class="st"><b>10x</b><span>Faster planning</span></div>
+      <div class="st"><b>99.9%</b><span>Uptime</span></div>
+      <div class="st"><b>50K+</b><span>People</span></div>
+      <div class="st"><b>24/7</b><span>Support</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <h2>Your next sprint starts Monday.</h2>
+    <div class="row"><a class="start" href="#">Start free</a><span class="m">No card needed.</span></div>
+  </div>
+</div>
+
+<footer class="wrap hair">
+  <span class="a">© 2026 Flowly</span>
+  <span class="b"><span>Features</span><span>Pricing</span><span>Integrations</span><span>Blog</span></span>
+</footer>
+
+<script>
+  const NS="http://www.w3.org/2000/svg", cx=220, cy=220;
+  const ticks=document.getElementById('ticks'), days=document.getElementById('days');
+  for(let i=0;i<70;i++){
+    const a=(i/70)*Math.PI*2-Math.PI/2, major=i%10===0;
+    const r1=major?176:184, r2=192;
+    const l=document.createElementNS(NS,'line');
+    l.setAttribute('x1',cx+r1*Math.cos(a));l.setAttribute('y1',cy+r1*Math.sin(a));
+    l.setAttribute('x2',cx+r2*Math.cos(a));l.setAttribute('y2',cy+r2*Math.sin(a));
+    if(major){l.setAttribute('stroke','#1B1A17');}
+    ticks.appendChild(l);
+  }
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach((d,i)=>{
+    const a=(i/7)*Math.PI*2-Math.PI/2, r=150;
+    const t=document.createElementNS(NS,'text');
+    t.setAttribute('x',cx+r*Math.cos(a));t.setAttribute('y',cy+r*Math.sin(a)+4);t.textContent=d;
+    if(i===4){t.setAttribute('fill','#1B1A17');}
+    days.appendChild(t);
+  });
+  // hand points between Wed and Thu (now); accent dot on Fri
+  const now=(3.4/7)*Math.PI*2-Math.PI/2, fri=(4/7)*Math.PI*2-Math.PI/2;
+  const h=document.getElementById('hand');
+  h.setAttribute('x2',cx+108*Math.cos(now));h.setAttribute('y2',cy+108*Math.sin(now));
+  const acc=document.getElementById('acc');
+  acc.setAttribute('cx',cx+118*Math.cos(fri));acc.setAttribute('cy',cy+118*Math.sin(fri));
+
+  // Intro: almost nothing moves. Lines settle, hairlines draw, the dial sweeps, the hand turns, the dot arrives.
+  window.playIntro = function () {
+    const EASE = 'cubic-bezier(.22,.61,.36,1)';
+    const go = (el, kf, delay, dur, easing = EASE) => el && el.animate(kf, { duration: dur, delay, easing, fill: 'both' });
+    const rise = (el, delay, dur = 1200) => go(el, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], delay, dur);
+    const $ = s => document.querySelector(s);
+
+    // hairlines draw from left to right (drawn line over the border, border held back until it lands)
+    const hair = (host, delay, dur) => {
+      const ln = document.createElement('i');
+      ln.style.cssText = 'position:absolute;left:0;right:0;top:-1px;height:1px;background:#DCD8CE;transform-origin:0 0;pointer-events:none';
+      host.appendChild(ln);
+      go(ln, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], delay, dur, 'cubic-bezier(.45,0,.2,1)');
+      host.animate([{ borderTopColor: 'transparent' }, { borderTopColor: 'transparent', offset: .999 }, { borderTopColor: '#DCD8CE' }],
+        { duration: dur, delay, fill: 'both' });
+    };
+    hair($('.hero'), 0, 1500);
+    hair($('.proof'), 500, 1500);
+
+    // text lines, one after another
+    rise($('nav .logo'), 0, 1100);
+    rise($('nav ul'), 120, 1100);
+    rise($('nav .try'), 220, 1100);
+    rise($('.eyebrow'), 150);
+    rise($('h1 .l1'), 300);
+    rise($('h1 span'), 480);
+    rise($('.sub'), 700);
+    rise($('.ctas'), 900);
+    rise($('.proof .a'), 1150, 1100);
+    document.querySelectorAll('.proof .w span').forEach((el, i) => rise(el, 1200 + i * 70, 1100));
+
+    // the dial: face settles, ticks appear in one clockwise sweep, days follow
+    document.querySelectorAll('.object svg > circle:not(#acc)').forEach(el => go(el, [{ opacity: 0 }, { opacity: 1 }], 150, 1300));
+    document.querySelectorAll('#ticks line').forEach((el, i) => go(el, [{ opacity: 0 }, { opacity: 1 }], 350 + i * 14, 380));
+    document.querySelectorAll('#days text').forEach((el, i) => go(el, [{ opacity: 0 }, { opacity: 1 }], 550 + i * 140, 800));
+    rise($('.object .lab'), 1500, 1100);
+
+    // the hand turns from Monday round to now, slowly
+    const hand = $('#hand');
+    hand.style.transformBox = 'view-box'; hand.style.transformOrigin = '220px 220px';
+    go(hand, [{ opacity: 0, transform: 'rotate(-174.9deg)' }, { opacity: 1, transform: 'rotate(-160deg)', offset: .12 }, { opacity: 1, transform: 'rotate(0deg)' }],
+      900, 1450, 'cubic-bezier(.5,0,.2,1)');
+
+    // and last, the single orange dot on Friday
+    const acc = $('#acc');
+    acc.style.transformBox = 'fill-box'; acc.style.transformOrigin = 'center';
+    go(acc, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], 2350, 450, 'cubic-bezier(.25,.8,.3,1)');
+  };
+  if (!window.__RECORDING__ && !location.search.includes('nointro')) window.playIntro();
+</script>
+</body>
+</html>
