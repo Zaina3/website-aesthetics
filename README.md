@@ -24,6 +24,17 @@ Purple-to-blue gradient text, a rocket emoji, glowing blobs on near-black, glass
 
 Each site plays its own page-load intro when you open it (add `?nointro` to the address to skip it). The recorded intros are in [`media/intros`](media/intros).
 
+## Cyberpunk section
+
+Seven cyberpunk styles for a different made-up app, **Orbit**, a reel planner. Same headline on every page.
+
+| | |
+|---|---|
+| **1. Neon-noir**<br><a href="https://zaina3.github.io/website-aesthetics/sites/cyberpunk/01-neon-noir/"><img src="img/cyberpunk/01-neon-noir.jpg" alt="Neon-noir" width="100%"></a> | **2. HUD**<br><a href="https://zaina3.github.io/website-aesthetics/sites/cyberpunk/02-hud/"><img src="img/cyberpunk/02-hud.jpg" alt="HUD" width="100%"></a> |
+| **3. Glitch**<br><a href="https://zaina3.github.io/website-aesthetics/sites/cyberpunk/03-glitch/"><img src="img/cyberpunk/03-glitch.jpg" alt="Glitch" width="100%"></a> | **4. Synthwave**<br><a href="https://zaina3.github.io/website-aesthetics/sites/cyberpunk/04-synthwave/"><img src="img/cyberpunk/04-synthwave.jpg" alt="Synthwave" width="100%"></a> |
+| **5. Cyber-brutalist**<br><a href="https://zaina3.github.io/website-aesthetics/sites/cyberpunk/05-cyber-brutalist/"><img src="img/cyberpunk/05-cyber-brutalist.jpg" alt="Cyber-brutalist" width="100%"></a> | **6. Biopunk**<br><a href="https://zaina3.github.io/website-aesthetics/sites/cyberpunk/06-biopunk/"><img src="img/cyberpunk/06-biopunk.jpg" alt="Biopunk" width="100%"></a> |
+| **7. Neo-Tokyo**<br><a href="https://zaina3.github.io/website-aesthetics/sites/cyberpunk/07-neo-tokyo/"><img src="img/cyberpunk/07-neo-tokyo.jpg" alt="Neo-Tokyo" width="100%"></a> |  |
+
 ## The prompts
 
 [`prompts/detailed.md`](prompts/detailed.md) has all nine, ready to paste into Claude. Each one sets:
@@ -42,6 +53,7 @@ Shorter versions that fit in one Instagram DM are in [`prompts/short-dm-versions
 index.html            the prompt library (copy buttons, links to each live example)
 sites/00-ai-slop/     the "before" page
 sites/01-…/ to 09-…/  the nine redesigns, one self-contained HTML file each
+sites/cyberpunk/      the seven cyberpunk pages
 img/                  preview screenshots
 media/intros/         the recorded page-load intros (MP4)
 prompts/              the prompts and the ManyChat DM text

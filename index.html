@@ -73,6 +73,20 @@ h2 { margin: -6px 0 2px; font-family: var(--display); font-weight: 800; font-siz
 .item:target .prompt { border-color: var(--accent); }
 .item:target h2 { color: var(--accent); }
 
+.pack { padding-block: 56px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.pack h2 { margin: 6px 0 0; }
+.pack .lede { margin-top: 12px; }
+.grid { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 36px 24px; }
+.card { display: flex; flex-direction: column; gap: 10px; }
+.card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); display: block; }
+.card a.shot { display: block; border-radius: var(--r); }
+.card a.shot:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.card h3 { margin: 4px 0 0; font-family: var(--display); font-weight: 800; font-size: 24px; line-height: 1.1; letter-spacing: -.03em; display: flex; gap: 10px; align-items: baseline; }
+.card h3 .num { font-size: 14px; }
+.card p.what { margin: 0; color: var(--muted); font-size: 15px; text-wrap: pretty; }
+.card .live { align-self: flex-start; }
+.pack:target h2 { color: var(--accent); }
+
 footer { margin-top: 24px; padding-top: 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; max-width: 70ch; }
 
 @media (max-width: 820px) {
@@ -110,6 +124,7 @@ footer { margin-top: 24px; padding-top: 28px; border-top: 1px solid var(--line);
       <a href="#minimalism"><span class="ix">7</span>Minimalism</a>
       <a href="#kinetic-type"><span class="ix">8</span>Kinetic type</a>
       <a href="#bento"><span class="ix">9</span>Bento</a>
+      <a href="#cyberpunk"><span class="ix">+</span>Cyberpunk section</a>
   </nav>
 
     <section class="item" id="liquid-glass" aria-labelledby="h-liquid-glass">
@@ -654,6 +669,56 @@ One self-contained index.html: inline CSS and JS, Google Fonts allowed, no exter
 
 BEFORE YOU HAND IT OVER
 Judge it as a harsh Awwwards juror who has seen this year&#x27;s winners. Score Design, Usability, Creativity and Content 1 to 10 with one line of evidence each, then the weighted total. List every problem, biggest first, as &quot;what I see → why it hurts → the fix&quot;. Fix them and score again. Only hand over the file when it reaches 9 with nothing under 8.5, then show me the final scores and the moment you think would make a juror say &quot;wow&quot;.</pre>
+    </section>
+
+    <section class="pack" id="cyberpunk" aria-labelledby="h-cyberpunk">
+      <p class="eyebrow">7 more</p>
+      <h2 id="h-cyberpunk">Cyberpunk section</h2>
+      <p class="lede">Seven cyberpunk styles for one made-up app, <b>Orbit</b>, a reel planner. Same headline on every page, so you can compare them like for like.</p>
+      <ul class="grid">
+      <li class="card">
+        <a class="shot" href="sites/cyberpunk/01-neon-noir/" tabindex="-1" aria-hidden="true"><img src="img/cyberpunk/01-neon-noir.jpg" width="1200" height="750" loading="lazy" alt=""></a>
+        <h3><span class="num">01</span>Neon-noir</h3>
+        <p class="what">Club flyer: acid lime on black, tilted type, a chrome ring.</p>
+        <a class="live" href="sites/cyberpunk/01-neon-noir/" aria-label="Open the live Neon-noir example">Open the live example</a>
+      </li>
+      <li class="card">
+        <a class="shot" href="sites/cyberpunk/02-hud/" tabindex="-1" aria-hidden="true"><img src="img/cyberpunk/02-hud.jpg" width="1200" height="750" loading="lazy" alt=""></a>
+        <h3><span class="num">02</span>HUD</h3>
+        <p class="what">Planetarium: a cratered moon with thin instrument lines.</p>
+        <a class="live" href="sites/cyberpunk/02-hud/" aria-label="Open the live HUD example">Open the live example</a>
+      </li>
+      <li class="card">
+        <a class="shot" href="sites/cyberpunk/03-glitch/" tabindex="-1" aria-hidden="true"><img src="img/cyberpunk/03-glitch.jpg" width="1200" height="750" loading="lazy" alt=""></a>
+        <h3><span class="num">03</span>Glitch</h3>
+        <p class="what">A tape deck: scan lines, tracking errors, neon handwriting.</p>
+        <a class="live" href="sites/cyberpunk/03-glitch/" aria-label="Open the live Glitch example">Open the live example</a>
+      </li>
+      <li class="card">
+        <a class="shot" href="sites/cyberpunk/04-synthwave/" tabindex="-1" aria-hidden="true"><img src="img/cyberpunk/04-synthwave.jpg" width="1200" height="750" loading="lazy" alt=""></a>
+        <h3><span class="num">04</span>Synthwave</h3>
+        <p class="what">Record label: a cassette, hot pink and electric blue.</p>
+        <a class="live" href="sites/cyberpunk/04-synthwave/" aria-label="Open the live Synthwave example">Open the live example</a>
+      </li>
+      <li class="card">
+        <a class="shot" href="sites/cyberpunk/05-cyber-brutalist/" tabindex="-1" aria-hidden="true"><img src="img/cyberpunk/05-cyber-brutalist.jpg" width="1200" height="750" loading="lazy" alt=""></a>
+        <h3><span class="num">05</span>Cyber-brutalist</h3>
+        <p class="what">Type machine: extruded numbers on a drafting grid.</p>
+        <a class="live" href="sites/cyberpunk/05-cyber-brutalist/" aria-label="Open the live Cyber-brutalist example">Open the live example</a>
+      </li>
+      <li class="card">
+        <a class="shot" href="sites/cyberpunk/06-biopunk/" tabindex="-1" aria-hidden="true"><img src="img/cyberpunk/06-biopunk.jpg" width="1200" height="750" loading="lazy" alt=""></a>
+        <h3><span class="num">06</span>Biopunk</h3>
+        <p class="what">Living culture: a growing petri dish, serif type, lab green.</p>
+        <a class="live" href="sites/cyberpunk/06-biopunk/" aria-label="Open the live Biopunk example">Open the live example</a>
+      </li>
+      <li class="card">
+        <a class="shot" href="sites/cyberpunk/07-neo-tokyo/" tabindex="-1" aria-hidden="true"><img src="img/cyberpunk/07-neo-tokyo.jpg" width="1200" height="750" loading="lazy" alt=""></a>
+        <h3><span class="num">07</span>Neo-Tokyo</h3>
+        <p class="what">Departure board: split-flap letters in a station at night.</p>
+        <a class="live" href="sites/cyberpunk/07-neo-tokyo/" aria-label="Open the live Neo-Tokyo example">Open the live example</a>
+      </li>
+      </ul>
     </section>
 
   <footer><a class="live" href="sites/00-ai-slop/">See the AI-made "before" page</a><br>Every example picture was built by Claude from one prompt for a made-up app called Flowly. Your page will use your own name, product and colours where the prompt allows.</footer>
