@@ -26,7 +26,7 @@ Each site plays its own page-load intro when you open it (add `?nointro` to the 
 
 ## Cyberpunk section
 
-Seven cyberpunk styles for a different made-up app, **Orbit**, a reel planner. Same headline on every page.
+Seven cyberpunk styles for a different made-up app, **Orbit**, a reel planner. Same headline on every page, and each has its own prompt.
 
 | | |
 |---|---|
@@ -37,7 +37,7 @@ Seven cyberpunk styles for a different made-up app, **Orbit**, a reel planner. S
 
 ## The prompts
 
-[`prompts/detailed.md`](prompts/detailed.md) has all nine, ready to paste into Claude. Each one sets:
+[`prompts/detailed.md`](prompts/detailed.md) has all nine, plus the seven cyberpunk ones, ready to paste into Claude. Each one sets:
 
 - the brief: your name, what it does, who it's for, the main action
 - the look: exact palette (hex), fonts, and layout
